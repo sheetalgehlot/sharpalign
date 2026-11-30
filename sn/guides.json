@@ -1,0 +1,114 @@
+[
+ {
+  "slug": "15-minute-indian-dinner-ideas",
+  "cat": "cooking",
+  "title": "15-Minute Indian Dinner Ideas for Busy Weeknights",
+  "desc": "Seven quick Indian dinners you can cook in 15 minutes, plus a simple prep routine that makes weeknights easier.",
+  "body": [
+   "Cooking after a long day does not have to mean a long cook time. The trick is to pick dishes with few steps and to prepare the slow parts earlier.",
+   "## Dishes that cook fast",
+   "Vegetable poha, masala omelette with roti, moong dal chilla, tomato rice, paneer bhurji, upma and vegetable khichdi can all be ready in about 15 minutes when the vegetables are already cut.",
+   "## A 10-minute Sunday prep",
+   "Chop onions, tomatoes and capsicum, store them in airtight boxes, and keep ginger-garlic paste ready. Wash and dry curry leaves and coriander. Soak dal for the week in portions. This one habit saves about 10 minutes every evening.",
+   "## Keep a small, steady pantry",
+   "Rice, poha, besan, suji, moong dal, and basic masalas cover most quick dinners. Buy a few fresh items each week instead of a large shop.",
+   "## Plan with a shopping list",
+   "A written weekly menu with a matching shopping list stops last-minute takeaway orders. Our cookbooks include a printable shopping list for every recipe so you can plan in minutes."
+  ]
+ },
+ {
+  "slug": "bedtime-routine-for-toddlers",
+  "cat": "kids",
+  "title": "How to Build a Bedtime Story Routine for Toddlers",
+  "desc": "A simple 15-minute bedtime reading routine for ages 2 to 5, with tips on choosing calming stories.",
+  "body": [
+   "A short, repeated routine helps young children wind down. Reading together is one of the easiest parts to add.",
+   "## Keep the routine short and predictable",
+   "Bath, pyjamas, brushing teeth, then one story. Doing the same steps in the same order tells your child that sleep is next.",
+   "## Choose calm stories",
+   "Pick stories with soft endings, simple words and gentle pictures. Avoid anything loud or exciting right before bed.",
+   "## Make the reading interactive",
+   "Ask your child to point at animals, repeat a favourite line, or say goodnight to each character. This builds early language skills and keeps them engaged.",
+   "## Reading on a screen or on paper",
+   "A PDF story can be read on a tablet with the brightness turned low, or printed and stapled into a small book. Many parents print a favourite so it can be held and turned by small hands.",
+   "## When it does not go to plan",
+   "Some nights children will not settle. Keep the routine anyway. Consistency matters more than any single evening."
+  ]
+ },
+ {
+  "slug": "gratitude-journal-prompts",
+  "cat": "journals",
+  "title": "Gratitude Journal Prompts for Beginners",
+  "desc": "Easy gratitude journal prompts and a 5-minute daily habit you can start tonight.",
+  "body": [
+   "A gratitude journal asks you to notice the good parts of your day. It takes five minutes and needs no special skill.",
+   "## How to start",
+   "Pick a fixed time, such as before bed. Keep your journal and pen where you can see them, and write three short lines each day.",
+   "## Simple prompts to try",
+   "What small thing made me smile today? Who helped me this week? What is something about my home that I am glad to have? What did I handle well today? What am I looking forward to tomorrow?",
+   "## Be specific",
+   "Writing \"my sister called and we laughed about school days\" works better than \"family\". Specific details help you remember and feel the moment again.",
+   "## Keep it light",
+   "If you miss a day, simply continue the next day. The aim is a calm habit, not a perfect streak.",
+   "## Printable or typed",
+   "Our journals are PDFs, so you can print the pages and write by hand or type directly into the file on your phone or computer."
+  ]
+ },
+ {
+  "slug": "risk-management-basics-for-beginner-traders",
+  "cat": "trading",
+  "title": "Risk Management Basics for Beginner Traders",
+  "desc": "An educational overview of position sizing, stop-losses and keeping a trading journal. Not investment advice.",
+  "body": [
+   "This article is for education only. It is not investment advice, and trading carries a risk of loss. Speak to a SEBI-registered adviser before investing.",
+   "## Decide how much you can lose first",
+   "Before any trade, decide the most you are willing to lose on that single trade. Many learners limit this to a small percentage of their trading capital.",
+   "## Position size",
+   "Position size is the number of shares or units you buy. It is worked out from the amount you can lose and the distance between your entry price and your exit price if the trade goes wrong.",
+   "## Use a planned exit",
+   "A stop-loss is a pre-decided price at which you leave a losing trade. Deciding it in advance helps you avoid making emotional decisions during market movement.",
+   "## Keep a trading journal",
+   "Write down why you entered, where you planned to exit, what happened and how you felt. Reviewing your journal shows patterns in your behaviour.",
+   "## Practice before using real money",
+   "Many brokers offer paper trading. Use it to test your approach before risking your own money."
+  ]
+ },
+ {
+  "slug": "how-to-edit-an-html-website-template",
+  "cat": "websites",
+  "title": "How to Edit and Launch an HTML Website Template",
+  "desc": "A beginner guide to changing text, colours and images in an HTML template and uploading it to hosting.",
+  "body": [
+   "An HTML template is a folder of files you can open on your computer and edit without a developer.",
+   "## What is inside the ZIP",
+   "You will usually find index.html, a CSS file for styling, a JavaScript file for interactive parts, and an images folder.",
+   "## Edit the text and images",
+   "Open index.html in a text editor such as VS Code or Notepad. Change the words between the tags. Replace pictures by putting your own images in the images folder using the same file names.",
+   "## Change colours and fonts",
+   "Open the CSS file and look near the top for colour values. Changing them updates the whole site.",
+   "## Preview on your computer",
+   "Double-click index.html to open it in your browser. Check it on a phone as well, or use your browser's device preview mode.",
+   "## Upload to hosting",
+   "Buy hosting and a domain, then upload all the files to the public_html or www folder using your host's file manager. Your site is then live."
+  ]
+ },
+ {
+  "slug": "how-to-read-pdf-books-on-phone",
+  "cat": "novels",
+  "title": "How to Read PDF Books Comfortably on Your Phone",
+  "desc": "Practical tips for reading PDF novels and books on a phone or tablet without eye strain.",
+  "body": [
+   "PDF books open on any phone, tablet or computer. A few settings make long reading easier.",
+   "## Use a good reader app",
+   "Most phones already have a PDF viewer. Free apps such as Google Drive, Adobe Acrobat Reader or Apple Books also work and remember your last page.",
+   "## Turn on night or dark mode",
+   "Many readers have a night mode. Together with lower screen brightness it reduces eye strain in the evening.",
+   "## Zoom and rotate",
+   "Rotate to landscape for wider text, or pinch to zoom. On a tablet the pages are close to the size of a printed book.",
+   "## Save for offline reading",
+   "Download the file once so you can read without internet, for example while travelling.",
+   "## Take breaks",
+   "Look away from the screen every 20 minutes, or print the pages you read most often."
+  ]
+ }
+]

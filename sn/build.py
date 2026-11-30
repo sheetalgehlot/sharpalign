@@ -4,8 +4,9 @@ import json, os, shutil, html, datetime
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 CFG = json.load(open('config.json', encoding='utf-8')); CFG['site'] = os.environ.get('SITE_URL') or CFG['site']
 CFG['owner_email'] = os.environ.get('OWNER_EMAIL') or CFG['owner_email']
-if 'sharpalign.com' in CFG['site'] or not CFG['site']: CFG['site'] = 'https://sharpalign.shop'  # the placeholder is not a real domain
-if CFG['owner_email'].endswith('@sharpalign.com'): print('WARNING: owner_email is still the placeholder. Set OWNER_EMAIL in Netlify or owner_email in config.json.')
+if not CFG['site'] or 'example' in CFG['site'] or 'sharpalign.com' in CFG['site']: CFG['site'] = 'https://sharpalign.shop'  # safety: your real domain
+if CFG['owner_email'].startswith('you@') or CFG['owner_email'].endswith('@sharpalign.com'): CFG['owner_email'] = 'support@sharpalign.shop'
+if CFG['owner_email'].startswith('you@'): print('WARNING: owner_email is still the placeholder. Set OWNER_EMAIL in Netlify or owner_email in config.json.')
 SITE = CFG['site'].rstrip('/')
 E = lambda s: html.escape(str(s), quote=True)
 INR = lambda n: '₹{:,}'.format(int(n))
@@ -71,6 +72,7 @@ open('netlify/functions/_config.mjs', 'w', encoding='utf-8').write('export defau
 open('netlify/functions/_products.mjs', 'w', encoding='utf-8').write('export default ' + json.dumps({p['slug']: {'title': p['title'], 'price': int(p['price']), 'pdf': p['pdf'], 'cat': p['cat'], 'prices': p.get('prices', {}), 'short': p.get('short', ''), 'emoji': p.get('emoji', '📘'), 'color': p.get('color', '#3b82f6'), 'added': p.get('added', ''), 'img': p['img']} for p in products}, ensure_ascii=False) + ';\n')
 
 stars = lambda n: '★' * int(round(n)) + '☆' * (5 - int(round(n)))
+reviews = [r for r in reviews if r.get('slug') and r.get('rating') and r.get('text')]  # ignore malformed or sample rows
 rv = lambda s: [r for r in reviews if r['slug'] == s]
 avg = lambda r: sum(x['rating'] for x in r) / len(r) if r else 0
 href = lambda p: '/%s/%s/' % (p['cat'], p['slug'])
@@ -80,16 +82,18 @@ CAMPJS = ('<script>window.SA_CAMP=%s</script>' % json.dumps(dict(CP, names={k: c
 CAMPJS += '<script>window.SA_BUNDLE=%s</script>' % json.dumps(BUNDLE)
 def head(title, desc, theme, path='', ld=(), img='', noindex=False):
     u = SITE + '/' + path.lstrip('/')
-    nav = ''.join('<a href="/%s/">%s</a>' % (k, E(c['short'])) for k, c in CATS.items())
+    nav = ''.join('<a href="/%s/">%s</a>' % (k, E(c['short'])) for k, c in CATS.items()) + '<a href="/guides/">Guides</a>'
     return ('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-      + VERIFY + FAV +
+      + VERIFY + FAV + '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' +
       '<title>%s</title><meta name="description" content="%s"><link rel="canonical" href="%s">%s'
       '<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:type" content="website"><meta property="og:url" content="%s"><meta property="og:site_name" content="Sharpalign">%s'
       '<link rel="stylesheet" href="%s"><link rel="stylesheet" href="/assets/style.css"><script src="/assets/site.js" defer></script>%s%s</head>'
       '<body class="t-%s"><div class="top"><a class="logo" href="/">Sharpalign</a><nav aria-label="Main">%s</nav></div>') % (
-      E(title), E(desc), E(u), '<meta name="robots" content="noindex">' if noindex else '', E(title), E(desc), E(u),
-      '<meta property="og:image" content="%s"><meta name="twitter:card" content="summary_large_image">' % E(img) if img else '', FONTS, CAMPJS, ''.join(ldjs(j) for j in ld), theme, nav)
-FOOT = '<footer class="foot"><div class="w"><nav><a href="/page/contact/">Contact</a> <a href="/page/refund/">Refund policy</a> <a href="/page/privacy/">Privacy</a> <a href="/page/terms/">Terms</a> <a href="/page/license/">Licence</a> <a href="/page/referral/">Referral terms</a> <a href="/refer/">Refer &amp; earn</a> <a href="/leaderboard/">Rewards</a> <a href="/page/rewards/">Rewards terms</a></nav><p>© %d Sharpalign</p></div></footer></body></html>' % datetime.date.today().year
+      E(title), E(desc), E(u), '<meta name="robots" content="noindex">' if noindex else '<meta name="robots" content="index,follow,max-image-preview:large"><meta name="theme-color" content="#14213d">', E(title), E(desc), E(u),
+      '<meta property="og:image" content="%s"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="%s"><meta property="og:locale" content="en_IN">' % (E(img or SITE + '/assets/og-default.png'), E(img or SITE + '/assets/og-default.png')), FONTS, CAMPJS, ''.join(ldjs(j) for j in ld), theme, nav)
+SOCIAL = ' '.join('<a href="%s" rel="me noopener" target="_blank">%s</a>' % (E(u), {'x': 'X'}.get(n, n.title().replace('_', ' '))) for n, u in (CFG.get('social') or {}).items() if u) 
+SOCIAL = (SOCIAL + '<br>') if SOCIAL else ''
+FOOT = '<footer class="foot"><div class="w"><nav><a href="/guides/">Guides</a> <a href="/page/contact/">Contact</a> <a href="/page/refund/">Refund policy</a> <a href="/page/privacy/">Privacy</a> <a href="/page/terms/">Terms</a> <a href="/page/license/">Licence</a> <a href="/page/referral/">Referral terms</a> <a href="/refer/">Refer &amp; earn</a> <a href="/leaderboard/">Rewards</a> <a href="/page/rewards/">Rewards terms</a></nav><p>%s© %d Sharpalign. Instant digital downloads. Payments by Razorpay.</p></div></footer></body></html>' % (SOCIAL, datetime.date.today().year)
 def kd(cat):
     return dict(one='website template', pl='website templates', view='View template', sample='Free sample download') if cat == 'websites' else dict(one='PDF', pl='PDFs', view='View PDF', sample='Free sample PDF')
 def disc(k): return '<p class="disc"><b>Educational only.</b> These guides teach trading concepts. They are not investment advice or stock tips, and they do not promise profits. Trading carries a risk of loss. Please speak to a SEBI-registered adviser before investing.</p>' if k == 'trading' else ''
@@ -118,12 +122,27 @@ SCHED = ''
 if CP['enabled']:
     _rows = ''.join('<div class="ph" data-cat="%s"><b>%s</b><span>Opens %s%s</span><em class="st"></em></div>' % (c, E(CATS[c]['name']), _dd(f['open']), (' · ' + _ph_text(c, f)) if f['end'] > f['open'] else '') for c, f in sorted(CP['phases'].items(), key=lambda kv: kv[1]['open']) if c in CATS)
     SCHED = '<section class="panel" id="schedule"><h2>Launch schedule</h2><div class="phs">%s</div><p class="note">Every launch offer runs once and will not return. <a href="/leaderboard/">See rewards for top referrers</a></p></section>' % _rows
+GUIDES = load('guides.json', [])
+today_s = datetime.date.today().isoformat()
 # ---- home ----
-ld = [{'@context': 'https://schema.org', '@type': 'Organization', 'name': 'Sharpalign', 'url': SITE}, {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Sharpalign', 'url': SITE}]
+_same = [u for u in (CFG.get('social') or {}).values() if u]
+ld = [dict({'@context': 'https://schema.org', '@type': 'Organization', 'name': 'Sharpalign', 'url': SITE, 'logo': SITE + '/apple-touch-icon.png', 'contactPoint': {'@type': 'ContactPoint', 'email': CFG['owner_email'], 'contactType': 'customer support', 'areaServed': 'IN', 'availableLanguage': ['English']}}, **({'sameAs': _same} if _same else {})), {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Sharpalign', 'url': SITE}]
 tiles = ''.join('<a class="tile %s" href="/%s/"><b>%s</b><span>%s</span><i>%s</i></a>' % (k, k, E(c['name']), E(c['sub']), c['ic']) for k, c in CATS.items())
 new = ''.join(card(p) for p in list(reversed(products))[:6])
+HFAQ = [('What do I get after paying?', 'You get a download link on the next page and by email within minutes. Nothing is shipped: PDFs open on any phone, tablet or computer, and website templates arrive as a ZIP file.'),
+        ('Which payment methods can I use?', 'UPI, debit and credit cards, net banking and wallets through Razorpay. Visitors outside India can pay by card.'),
+        ('Can I print the PDFs?', 'Yes. You can print every PDF for your own use, for example recipe pages, journal sheets or story books for your child.'),
+        ('Can I try before I buy?', 'Many products have a free sample PDF and a Look inside gallery on the product page. Website templates have a live demo.'),
+        ('What if the file does not open or I was charged twice?', 'Email us within 7 days with the email you used to buy. We will fix it or refund you. See the refund policy for details.')]
+ld.append({'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in HFAQ]})
+_show = [p for p in reversed(products) if p['pdf']][:3] or list(reversed(products))[:3]
+showcase = ''.join('<a class="sc s%d" href="%s" aria-label="%s"><span class="cv%s" style="background:%s">%s</span></a>' % (i, href(p), E(p['title']), cvparts(p)[0], E(p['color']), cvparts(p)[1]) for i, p in enumerate(_show))
+chips = ''.join('<li>%s</li>' % t for t in ('Instant download', 'UPI, cards & net banking', 'Read on phone or print', 'Free samples available'))
+why = ''.join('<div><b>%s</b><span>%s</span></div>' % x for x in (('Ready in minutes', 'Pay once, download straight away. No app, no account, no waiting for delivery.'), ('Made for real use', 'Printable recipes with shopping lists, calm bedtime stories, guided journals and clean website templates.'), ('See before you buy', 'Free sample PDFs, inside-page pictures and live demos on product pages.'), ('Fair and simple', 'Clear refund help within 7 days if a file is damaged or a payment goes wrong.')))
+_gh = ''.join('<a class="gc" href="/guides/%s/"><b>%s</b><span>%s</span></a>' % (E(g['slug']), E(g['title']), E(g['desc'])) for g in GUIDES[:3])
 write('index.html', head('Sharpalign: PDF Story Books, Cookbooks, Journals, Novels, Trading Guides & Website Templates', 'Instant PDF downloads: kids story books and ABC rhymes, easy cookbooks, guided journals, novels, trading guides and website templates. Pay with UPI or card.', 'home', '', ld)
-  + '<header class="hero"><div class="w"><h1>PDF story books, cookbooks, journals, novels, trading guides and website templates</h1><p>Instant downloads for every reader. Pay with UPI or card and get your PDF link by email.</p></div></header><main class="w"><div class="tiles">%s</div>%s<h2 class="tag">New PDFs</h2><div class="grid">%s</div><h2 class="tag">How it works</h2><div class="steps"><div><b>Pick a PDF</b><span>Books, cookbooks, journals, novels and trading guides.</span></div><div><b>Pay securely</b><span>UPI, cards and net banking with Razorpay.</span></div><div><b>Download</b><span>You return to our site and your link opens right after payment.</span></div></div></main>' % (tiles, SCHED, new) + FOOT)
+  + '<header class="hero hero2"><div class="w hgrid"><div><h1>Books, journals and website templates you can download in minutes</h1><p>Kids stories, easy Indian recipes, guided journals, novels, trading guides and ready-made websites. Pay with UPI or card and your file opens right away.</p><div class="hbtn"><a class="cta" href="#shop">Browse all products</a><a class="cta ghost" href="/refer/">Refer friends and earn</a></div><ul class="chips">%s</ul></div><div class="showcase" aria-hidden="false">%s</div></div></header>' % (chips, showcase)
+  + '<main class="w"><div class="tiles">%s</div>%s<h2 class="tag" id="shop">New this month</h2><div class="grid">%s</div><h2 class="tag">Why readers choose Sharpalign</h2><div class="steps four">%s</div><h2 class="tag">How it works</h2><div class="steps"><div><b>Pick a product</b><span>Choose a book, journal or template. Check the sample or live demo first.</span></div><div><b>Pay securely</b><span>UPI, cards and net banking with Razorpay.</span></div><div><b>Download</b><span>Your link opens right after payment and is also sent by email.</span></div></div>%s<h2 class="tag">Common questions</h2><div class="panel faqh">%s</div><section class="band"><h2>Not sure where to start?</h2><p>Read a free guide, or grab a sample from any product page.</p><a class="cta" href="/guides/">Read free guides</a>%s</section></main>' % (tiles, SCHED, new, why, ('<h2 class="tag">Free guides</h2><div class="gcards">%s</div>' % _gh) if _gh else '', ''.join('<details><summary>%s</summary><p>%s</p></details>' % (E(q), E(a)) for q, a in HFAQ), ('<p class="follow">Follow @sharp_align: ' + SOCIAL.replace('<br>', '') + '</p>') if SOCIAL else '') + FOOT)
 
 # ---- categories ----
 for k, c in CATS.items():
@@ -132,6 +151,16 @@ for k, c in CATS.items():
       + '<header class="hero">%s<div class="w"><h1>%s</h1><p>%s</p><a class="cta" href="#shop">%s</a>%s</div></header><main class="w" id="shop"><div id="soon"></div><h2 class="tag">%s</h2>%s<div class="grid">%s</div>%s</main>' % (
         deco(k), E(c['h1']), E(c['intro']), 'See the ' + kd(k)['pl'], '<div class="emo" aria-hidden="true">%s</div>' % c['emo'] if c['emo'] else '', E(c['name']), disc(k), ''.join(card(p) for p in items), '' if items else '<p class="panel">New PDFs are coming soon.</p>') + FOOT)
 
+# ---- guides (SEO articles) ----
+GUIDES = load('guides.json', [])
+today_s = datetime.date.today().isoformat()
+import urllib.parse as _up
+def share_html(p, path):
+    u = _up.quote(SITE + path, safe=''); t = _up.quote('%s | Sharpalign' % p['title'], safe='')
+    return '<div class="share"><b>Share</b><a href="https://wa.me/?text=%s%%20%s" target="_blank" rel="noopener nofollow">WhatsApp</a><a href="https://t.me/share/url?url=%s&amp;text=%s" target="_blank" rel="noopener nofollow">Telegram</a><a href="https://www.facebook.com/sharer/sharer.php?u=%s" target="_blank" rel="noopener nofollow">Facebook</a><a href="https://twitter.com/intent/tweet?url=%s&amp;text=%s" target="_blank" rel="noopener nofollow">X</a></div>' % (t, u, u, t, u, u, t)
+def guide_link(cat):
+    g = [x for x in GUIDES if x['cat'] == cat]
+    return '<section class="panel"><h2>Free guide</h2><p>Read: <a href="/guides/%s/">%s</a></p></section>' % (E(g[0]['slug']), E(g[0]['title'])) if g else ''
 # ---- product pages ----
 def desc_html(text):
     lines = [l.strip() for l in str(text or '').split('\n') if l.strip()]; out = []; buf = []
@@ -168,11 +197,13 @@ for p in products:
     img = '%s/covers/%s' % (SITE, p['img']) if p['img'] else ''
     pj = {'@context': 'https://schema.org', '@type': 'Product', 'name': p['title'], 'description': p['short'], 'brand': {'@type': 'Brand', 'name': c['name']},
           'offers': {'@type': 'Offer', 'price': p['price'], 'priceCurrency': 'INR', 'availability': 'https://schema.org/InStock' if p['pdf'] else 'https://schema.org/OutOfStock', 'url': SITE + path}}
+    _av = 'https://schema.org/InStock' if p['pdf'] else 'https://schema.org/OutOfStock'
+    pj['offers'] = [{'@type': 'Offer', 'price': p['price'], 'priceCurrency': 'INR', 'availability': _av, 'url': SITE + path, 'itemCondition': 'https://schema.org/NewCondition'}] + [{'@type': 'Offer', 'price': v, 'priceCurrency': cur, 'availability': _av, 'url': SITE + path} for cur, v in (p.get('prices') or {}).items() if v]
     ALT = p.get('alt') or 'Cover of ' + p['title']
     if img: pj['image'] = {'@type': 'ImageObject', 'url': img, 'caption': ALT, 'description': ALT, 'name': p['title']}
     FAQS = [(x['q'], x['a']) for x in (p.get('faq') or []) if x.get('q') and x.get('a')] + default_faq(p['cat'])
     fq = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in FAQS]}
-    FAQH = gallery_html(p) + faq_html(FAQS)
+    FAQH = gallery_html(p) + faq_html(FAQS) + guide_link(p['cat'])
     if p.get('gallery'):
         _il = [pj['image']] if 'image' in pj else []
         pj['image'] = _il + [{'@type': 'ImageObject', 'url': '%s/api/img?slug=%s&n=%d' % (SITE, p['slug'], n), 'caption': '%s: inside page %d' % (p['title'], i + 1), 'name': p['title']} for i, n in enumerate(p['gallery'])]
@@ -190,6 +221,7 @@ for p in products:
         ABOUT_LI = '<li>%d pages, PDF format</li><li>Opens on phone, tablet and computer</li><li>Link sent by email after payment</li>' % int(p.get('pages', 0) or 0)
     buy = ('<div id="buybox" hidden><label for="buyer">Your email (we send the download link here)</label><input id="buyer" type="email" autocomplete="email" placeholder="you@example.com"><button class="cta" data-buy="%s">Buy now · %s</button><p id="msg" class="note" role="status"></p><p class="note">Secure payment by Razorpay: UPI, cards, net banking and wallets. After paying you return to our site and your download opens right away.</p><script src="https://checkout.razorpay.com/v1/checkout.js"></script></div>' % (E(p['slug']), INR(p['price'])))
     buy = '<p><a id="sample" class="cta ghost" href="/api/sample?slug=%s" target="_blank" rel="noopener"%s>&#128196; %s</a></p>' % (E(p['slug']), '' if p['sample'] else ' hidden', kd(p['cat'])['sample']) + ('<p><a class="cta ghost" href="%s" target="_blank" rel="noopener nofollow">&#128269; Live demo</a></p>' % E(p['demo']) if p.get('demo') else '') + buy + '<div id="bundle" hidden></div>'
+    buy += share_html(p, path)
     revs = ''.join('<div class="rev"><span class="stars">%s</span> <b>%s</b>%s<p>%s</p></div>' % (stars(x['rating']), E(x['name']), ' <small>Verified buyer</small>' if x.get('verified') else '', E(x['text'])) for x in r) or '<p>No reviews yet.</p>'
     revs = '<div id="revlist" data-slug="%s">%s</div>' % (E(p['slug']), revs)
     rel = [x for x in products if x['cat'] == p['cat'] and x['slug'] != p['slug']][:3]
@@ -223,6 +255,20 @@ write('refer/index.html', head('Refer friends and earn | Sharpalign', 'Share Sha
 if CP['enabled']:
     write('leaderboard/index.html', head('Rewards and leaderboard | Sharpalign', 'Top referrers and founding customers get VIP perks and prizes at Sharpalign.', 'home', 'leaderboard/')
       + '<main class="w"><div class="panel"><h1>Rewards and leaderboard</h1><p>Ranking closes on <b>%s</b> (in <b class="sa-t" data-to="%d"></b>). Final ranks are confirmed after the refund period. <a href="/page/rewards/">Rewards terms</a></p><div class="offer"><b>VIP perks</b> for the first %d customers and the top %d referrers: %d%% off any product, early access to new launches, and free updates to every PDF you bought. The top %d also get free access to new launches.</div><p id="lbm" class="note"></p></div><div class="panel"><h2>Prizes</h2><div id="pz"></div></div><div class="panel"><h2>Top referrers</h2><div id="lb">Loading…</div><p class="note">Names are hidden for privacy. <a href="/refer/">Join and get your link</a>, then open your private page to see your rank.</p></div></main><script src="/assets/lb.js" defer></script>' % (_dd(CP['rank_end']), CP['rank_end'], CP['perks']['founders'], CP['perks']['top_vip'], CP['perks']['discount_pct'], CP['perks']['top_free']) + FOOT)
+# ---- guide pages ----
+def prose(lines):
+    return ''.join('<h2>%s</h2>' % E(l[3:]) if l.startswith('## ') else '<p>%s</p>' % E(l) for l in lines)
+for g in GUIDES:
+    gp = 'guides/%s/' % g['slug']; c = CATS.get(g['cat'], CATS['kids'])
+    rel = [x for x in products if x['cat'] == g['cat']][:3]
+    art = {'@context': 'https://schema.org', '@type': 'Article', 'headline': g['title'], 'description': g['desc'], 'mainEntityOfPage': '%s/%s' % (SITE, gp), 'author': {'@type': 'Organization', 'name': 'Sharpalign'}, 'publisher': {'@type': 'Organization', 'name': 'Sharpalign', 'logo': {'@type': 'ImageObject', 'url': SITE + '/apple-touch-icon.png'}}, 'datePublished': g.get('date', today_s), 'dateModified': today_s, 'image': SITE + '/assets/og-default.png'}
+    bcg = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': SITE + '/'}, {'@type': 'ListItem', 'position': 2, 'name': 'Guides', 'item': SITE + '/guides/'}, {'@type': 'ListItem', 'position': 3, 'name': g['title']}]}
+    write(gp + 'index.html', head(g['title'] + ' | Sharpalign', g['desc'], g['cat'], gp, [art, bcg])
+      + '<main class="w"><p class="crumbs"><a href="/">Home</a> / <a href="/guides/">Guides</a> / %s</p><article class="panel article"><h1>%s</h1><p class="lead">%s</p>%s%s</article>%s</main>' % (
+        E(g['title']), E(g['title']), E(g['desc']), prose(g['body']), disc(g['cat']),
+        ('<h2 class="tag">Related in %s</h2><div class="grid">%s</div>' % (E(c['name']), ''.join(card(x) for x in rel))) if rel else '') + FOOT)
+write('guides/index.html', head('Free Guides: Recipes, Kids Reading, Journaling, Trading Basics & Websites | Sharpalign', 'Free, practical guides on quick Indian dinners, toddler bedtime routines, gratitude journaling, beginner trading risk and editing website templates.', 'home', 'guides/', [{'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'Sharpalign guides', 'url': SITE + '/guides/'}])
+  + '<main class="w"><div class="panel"><h1>Free guides</h1><p>Short, practical reads from the Sharpalign team.</p></div><div class="gcards">%s</div></main>' % ''.join('<a class="gc" href="/guides/%s/"><b>%s</b><span>%s</span></a>' % (E(g['slug']), E(g['title']), E(g['desc'])) for g in GUIDES) + FOOT)
 # ---- return pages, 404, sitemap, robots ----
 def app(title, js, path): return head(title, title, 'home', path, noindex=True) + '<main class="w" id="app"><div class="panel"><p>Loading…</p></div></main><script src="/assets/%s" defer></script>' % js + FOOT
 write('thank-you/index.html', app('Your PDF is ready', 'thanks.js', 'thank-you/'))
@@ -230,9 +276,9 @@ write('credit/index.html', app('My referral credit', 'credit.js', 'credit/'))
 write('cart/index.html', head('Your bundle | Sharpalign', 'Your bundle', 'home', 'cart/', noindex=True) + '<main class="w" id="app"><div class="panel"><p>Loading…</p></div></main><script src="https://checkout.razorpay.com/v1/checkout.js"></script><script src="/assets/cart.js" defer></script>' + FOOT)
 write('404.html', head('Page not found', 'Page not found', 'home', noindex=True) + '<main class="w"><div class="panel"><h1>Page not found</h1><p><a href="/">Back to the shop</a></p></div></main>' + FOOT)
 today = datetime.date.today().isoformat()
-urls = [('', today), ('refer/', today), ('leaderboard/', today)] + [(k + '/', today) for k in CATS] + [(href(p).lstrip('/'), p.get('added', today)) for p in products if p['pdf']]
-write('robots.txt', 'User-agent: *\nDisallow: /thank-you/\nDisallow: /credit/\nDisallow: /api/\nSitemap: %s/sitemap.xml\n' % SITE)
+urls = [('', today), ('refer/', today), ('leaderboard/', today)] + [(k + '/', today) for k in CATS] + [('guides/', today)] + [('guides/%s/' % g['slug'], today) for g in GUIDES] + [(href(p).lstrip('/'), p.get('added', today)) for p in products if p['pdf']]
+write('robots.txt', 'User-agent: *\nDisallow: /thank-you/\nDisallow: /credit/\nDisallow: /api/\nDisallow: /cart/\nSitemap: %s/sitemap.xml\n' % SITE)
 os.makedirs('dist/' + ADMIN_PATH, exist_ok=True); shutil.move('dist/assets/admin.html', 'dist/%s/index.html' % ADMIN_PATH)
 for _f in ('favicon.svg', 'favicon.ico', 'apple-touch-icon.png'): shutil.copy('static/' + _f, 'dist/' + _f)
-open('netlify/functions/_shell.mjs', 'w', encoding='utf-8').write('export default ' + json.dumps({'site': SITE, 'fonts': FONTS, 'campjs': CAMPJS, 'nav': ''.join('<a href="/%s/">%s</a>' % (k, E(c['short'])) for k, c in CATS.items()), 'foot': FOOT, 'fav': FAV, 'verify': VERIFY, 'cats': {k: {'name': c['name'], 'short': c['short']} for k, c in CATS.items()}, 'disc': disc('trading'), 'leaderboard': bool(CP['enabled']), 'faqd': {'default': default_faq(), 'websites': default_faq('websites')}}, ensure_ascii=False) + ';\n')
+open('netlify/functions/_shell.mjs', 'w', encoding='utf-8').write('export default ' + json.dumps({'site': SITE, 'fonts': FONTS, 'campjs': CAMPJS, 'nav': ''.join('<a href="/%s/">%s</a>' % (k, E(c['short'])) for k, c in CATS.items()) + '<a href="/guides/">Guides</a>', 'guides': ['guides/'] + ['guides/%s/' % g['slug'] for g in GUIDES], 'foot': FOOT, 'fav': FAV, 'verify': VERIFY, 'cats': {k: {'name': c['name'], 'short': c['short']} for k, c in CATS.items()}, 'disc': disc('trading'), 'leaderboard': bool(CP['enabled']), 'faqd': {'default': default_faq(), 'websites': default_faq('websites')}}, ensure_ascii=False) + ';\n')
 print('Built %d products, %d pages' % (len(products), 1 + len(CATS) + len(products) + len(PG) + 3))
