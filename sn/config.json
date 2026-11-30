@@ -1,6 +1,13 @@
 {
  "site": "https://sharpalign.com",
- "owner_email": "you@sharpalign.com",
+ "owner_email": "support@sharpalign.com",
+  "social": {
+  "instagram": "https://www.instagram.com/sharp_align/",
+  "youtube": "https://www.youtube.com/@sharp_align",
+  "facebook": "https://www.facebook.com/sharp_align",
+  "x": "https://x.com/sharp_align",
+  "pinterest": "https://www.pinterest.com/sharp_align/"
+ }
  "from_name": "Sharpalign",
  "ref_commission_pct": 10,
  "friend_discount_pct": 5,
