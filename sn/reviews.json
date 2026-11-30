@@ -1,1 +1,124 @@
-[]
+
+[
+  {
+    "id": 1,
+    "name": "Priya Sharma",
+    "business": "Tuition Class Owner",
+    "location": "Jaipur",
+    "review": "Earlier, managing students and collecting fees was a big headache. NIB helped me identify my business problems. Now I manage fees on time and focus more on teaching.",
+    "rating": 5
+  },
+  {
+    "id": 2,
+    "name": "Kavita Gehlot",
+    "business": "Boutique & Tailoring Owner",
+    "location": "Jodhpur",
+    "review": "I used to struggle with last-minute orders and delivery pressure. Now my work is more organized, and I can handle more customers without unnecessary stress.",
+    "rating": 5
+  },
+  {
+    "id": 3,
+    "name": "Rahul Mehta",
+    "business": "Bakery Owner",
+    "location": "Ahmedabad",
+    "review": "My sales were good, but I couldn't understand my actual profit. NIB helped me identify the issues. Now I understand my expenses and profit margins much better.",
+    "rating": 5
+  },
+  {
+    "id": 4,
+    "name": "Neha Choudhary",
+    "business": "Dance Academy Owner",
+    "location": "Udaipur",
+    "review": "I had students but struggled with admissions, batches and monthly payments. Now my academy is much more organized, and I have more time to focus on expansion.",
+    "rating": 5
+  },
+  {
+    "id": 5,
+    "name": "Amit Suthar",
+    "business": "Music Class Owner",
+    "location": "Kota",
+    "review": "I was struggling to convert enquiries into admissions. NIB helped me understand where I was going wrong. Now I have a better follow-up process and a clear growth direction.",
+    "rating": 5
+  },
+  {
+    "id": 6,
+    "name": "Vikram Singh",
+    "business": "Gym Owner",
+    "location": "Delhi",
+    "review": "Getting new memberships was not my only problem. Retaining existing members was even more difficult. Now I am focusing on better customer management and business expansion.",
+    "rating": 5
+  },
+  {
+    "id": 7,
+    "name": "Pooja Rathore",
+    "business": "Beauty Salon Owner",
+    "location": "Indore",
+    "review": "Earlier, I was handling everything myself. Appointments, staff and payments. NIB helped me identify the management issues. Now I have better systems and more time for growth.",
+    "rating": 5
+  },
+  {
+    "id": 8,
+    "name": "Deepak Jain",
+    "business": "Mobile Shop Owner",
+    "location": "Jaipur",
+    "review": "I couldn't understand where my money was going despite decent sales. Now I have better control over expenses, inventory and business performance.",
+    "rating": 5
+  },
+  {
+    "id": 9,
+    "name": "Meena Patel",
+    "business": "Clothing Store Owner",
+    "location": "Surat",
+    "review": "I was stuck at the same level for almost two years. NIB helped me identify my business weaknesses and create a better expansion plan.",
+    "rating": 5
+  },
+  {
+    "id": 10,
+    "name": "Rakesh Agarwal",
+    "business": "Furniture Shop Owner",
+    "location": "Jaipur",
+    "review": "I thought I needed more customers, but my actual problem was business management. Now I am improving my sales process and working towards expansion.",
+    "rating": 5
+  },
+  {
+    "id": 11,
+    "name": "Anjali Sharma",
+    "business": "Tuition Teacher",
+    "location": "Ajmer",
+    "review": "I was tired of reminding parents about fees every month. Now I have a better fee collection system and can focus more on my students.",
+    "rating": 5
+  },
+  {
+    "id": 12,
+    "name": "Pankaj Mali",
+    "business": "Electrical Contractor",
+    "location": "Jodhpur",
+    "review": "Managing workers, payments and project deadlines was difficult. NIB helped me identify the problems. Now I handle projects with better planning.",
+    "rating": 5
+  },
+  {
+    "id": 13,
+    "name": "Sunita Joshi",
+    "business": "Boutique Owner",
+    "location": "Udaipur",
+    "review": "I always wanted to grow my boutique into a bigger brand. NIB helped me understand my weak points and gave me a clearer direction for growth.",
+    "rating": 5
+  },
+  {
+    "id": 14,
+    "name": "Dinesh Mehta",
+    "business": "Grocery Store Owner",
+    "location": "Surat",
+    "review": "My shop had good sales, but my savings were low. I started paying more attention to expenses and stock management. Now I understand my business finances better.",
+    "rating": 5
+  },
+  {
+    "id": 15,
+    "name": "Sneha Patel",
+    "business": "Dance Studio Owner",
+    "location": "Ahmedabad",
+    "review": "I used to get enquiries every day, but very few converted into admissions. I improved my communication and follow-up process and now have a better admission strategy.",
+    "rating": 5
+  }
+]
+
