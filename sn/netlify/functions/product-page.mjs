@@ -8,7 +8,7 @@ const ldjs=j=>'<script type="application/ld+json">'+JSON.stringify(j).replace(/<
 const head=(title,desc,theme,path,ld,img,noindex)=>{const u=SH.site+'/'+path.replace(/^\//,'');
  return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+SH.verify+SH.fav+'<title>'+E(title)+'</title><meta name="description" content="'+E(desc)+'"><link rel="canonical" href="'+E(u)+'">'+(noindex?'<meta name="robots" content="noindex">':'')
  +'<meta property="og:title" content="'+E(title)+'"><meta property="og:description" content="'+E(desc)+'"><meta property="og:type" content="website"><meta property="og:url" content="'+E(u)+'"><meta property="og:site_name" content="Sharpalign">'
- +(img?'<meta property="og:image" content="'+E(img)+'"><meta name="twitter:card" content="summary_large_image">':'')
+ +'<meta property="og:image" content="'+E(img||SH.site+'/assets/og-default.png')+'"><meta name="twitter:card" content="summary_large_image"><meta name="robots" content="index,follow,max-image-preview:large">'
  +'<link rel="stylesheet" href="'+SH.fonts+'"><link rel="stylesheet" href="/assets/style.css"><script src="/assets/site.js" defer></script>'+SH.campjs+ld.map(ldjs).join('')+'</head><body class="t-'+theme+'"><div class="top"><a class="logo" href="/">Sharpalign</a><nav aria-label="Main">'+SH.nav+'</nav></div>';};
 const cover=(slug,p)=>p.cover?['/api/cover?slug='+slug,true]:p.img?['/covers/'+p.img,true]:['',false];
 const altOf=p=>(p.alt||(p.rec&&p.rec.alt))||('Cover of '+p.title);
