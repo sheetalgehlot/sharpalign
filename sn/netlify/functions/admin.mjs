@@ -24,7 +24,7 @@ export default async (req,context)=>{
  const CAT=await catalog();
  if(a==='chpw'){const pw=String((await req.json().catch(()=>({}))).password||'').trim();if(pw.length<PW_MIN)return json({error:'Use at least '+PW_MIN+' characters.'},400);await s.setJSON('adm/pw',hashPw(pw));return json({ok:true});}
  if(a==='pdf'){const sl=q('slug');if(!SLUG.test(sl))return json({error:'bad'},400);if(!(CAT[sl]&&CAT[sl].pdf))return new Response('No PDF has been uploaded for this product yet.',{status:404});return servePdf(sl,s,async()=>{},true);}
- if(a==='me')return json({ok:true,dirty:false});
+ if(a==='me')return json({ok:true,dirty:!!((await s.get('adm/dirty',{type:'json'}))||{}).v});
  if(a==='orders'){const o=(await all('order/')).filter(x=>x[1]).map(([k,r])=>({oid:k.slice(6),email:r.email,title:(r.slugs||[r.slug]).map(x=>CAT[x]?.title||x).join(', '),t:r.t,dl:Object.values(r.dls||{}).reduce((a,x)=>a+x,0)+(typeof r.dl==='number'?r.dl:0)}));o.sort((x,y)=>y.t-x.t);return json({items:o.slice(0,100)});}
  if(a==='resend'){const b=await req.json(),r=await g('order/'+b.oid,null);if(!r)return json({error:'Order not found'},404);
   await mail(r.email,'Your download link: '+(CAT[r.slug]?.title||r.slug),`Here is your download link again:\n${origin}/thank-you/?t=${mkToken(b.oid,r.slug,Date.now())}\n\nThe link works for ${CFG.link_days} days.\n\nSharpalign`);return json({ok:true});}
@@ -54,6 +54,14 @@ export default async (req,context)=>{
   if(!b.slug&&(old||Object.hasOwn(CAT,slug)))return json({error:'A product with this title already exists.'},400);
   const rec={slug,cat,title,price,pages:parseInt(b.pages)||0,emoji:String(b.emoji||'📘').slice(0,4),color:/^#[0-9a-f]{6}$/i.test(b.color)?b.color:'#3b82f6',prices:(()=>{const o={};for(const c of ['USD','EUR','GBP']){const v=Math.round(parseFloat((b.prices||{})[c])*100)/100;if(v>=0.5&&v<=100000)o[c]=v;}return o;})(),alt:String(b.alt||'').trim().slice(0,200),demo:/^https?:\/\/[^\s"<>]{3,280}$/i.test(String(b.demo||'').trim())?String(b.demo).trim():'',faq:String(b.faq||'').split('\n').map(l=>l.trim()).filter(Boolean).slice(0,12).map(l=>{const i=l.indexOf('|');return i>0?{q:l.slice(0,i).trim().slice(0,200),a:l.slice(i+1).trim().slice(0,800)}:null}).filter(x=>x&&x.q&&x.a),short:String(b.short||'').slice(0,160),desc:String(b.desc||'').slice(0,4000),added:old?.added||new Date().toISOString().slice(0,10)};
   await s.setJSON('adm/products',[...ap.filter(x=>x.slug!==slug),rec]);await mark();return json({slug});}
+ if(a==='guides')return json({items:await g('adm/guides',[])});
+ if(a==='guidesave'){const b=await req.json().catch(()=>({})),title=String(b.title||'').trim().slice(0,120),cat=String(b.cat||''),desc=String(b.desc||'').trim().slice(0,200),body=String(b.body||'').slice(0,20000).replace(/\r/g,'');
+  const slug=String(b.slug||'')||title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,80);
+  if(!title||!CATS.includes(cat)||!SLUG.test(slug)||body.trim().length<50)return json({error:'Please fill the title, choose a section and write the article (at least a few sentences).'},400);
+  const gl=await g('adm/guides',[]),old=gl.find(x=>x.slug===slug);if(!b.slug&&old)return json({error:'A guide with this title already exists.'},400);
+  const rec={slug,cat,title,desc:desc||title,body,date:old?.date||new Date().toISOString().slice(0,10)};
+  await s.setJSON('adm/guides',[...gl.filter(x=>x.slug!==slug),rec]);await s.setJSON('adm/dirty',{v:true});return json({slug});}
+ if(a==='guidedel'){const sl=String((await req.json().catch(()=>({}))).slug||'');await s.setJSON('adm/guides',(await g('adm/guides',[])).filter(x=>x.slug!==sl));await s.setJSON('adm/dirty',{v:true});return json({ok:true});}
  if(a==='bundles'){const bl=await g('adm/bundles',[]);return json({items:bl.map(b=>({...b,count:Object.values(CAT).filter(p=>p.cat===b.cat&&p.pdf).length,live:bundleLive(b)}))});}
  if(a==='bundlesave'){const b=await req.json().catch(()=>({})),cat=String(b.cat||''),price=parseInt(b.price);
   if(!CATS.includes(cat)||!(price>0))return json({error:'Choose a section and a rupee price.'},400);

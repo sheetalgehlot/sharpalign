@@ -124,6 +124,10 @@ if CP['enabled']:
     SCHED = '<section class="panel" id="schedule"><h2>Launch schedule</h2><div class="phs">%s</div><p class="note">Every launch offer runs once and will not return. <a href="/leaderboard/">See rewards for top referrers</a></p></section>' % _rows
 GUIDES = load('guides.json', [])
 today_s = datetime.date.today().isoformat()
+_gs = {g['slug']: g for g in GUIDES}
+for g in EX.get('guides', []):  # guides written in the admin page
+    _gs[g['slug']] = {'slug': g['slug'], 'cat': g['cat'], 'title': g['title'], 'desc': g.get('desc') or g['title'], 'body': [l.strip() for l in g['body'].split('\n') if l.strip()], 'date': g.get('date') or today_s}
+GUIDES = sorted(_gs.values(), key=lambda x: x.get('date') or '2000-01-01', reverse=True)
 # ---- home ----
 _same = [u for u in (CFG.get('social') or {}).values() if u]
 ld = [dict({'@context': 'https://schema.org', '@type': 'Organization', 'name': 'Sharpalign', 'url': SITE, 'logo': SITE + '/apple-touch-icon.png', 'contactPoint': {'@type': 'ContactPoint', 'email': CFG['owner_email'], 'contactType': 'customer support', 'areaServed': 'IN', 'availableLanguage': ['English']}}, **({'sameAs': _same} if _same else {})), {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Sharpalign', 'url': SITE}]
@@ -152,8 +156,6 @@ for k, c in CATS.items():
         deco(k), E(c['h1']), E(c['intro']), 'See the ' + kd(k)['pl'], '<div class="emo" aria-hidden="true">%s</div>' % c['emo'] if c['emo'] else '', E(c['name']), disc(k), ''.join(card(p) for p in items), '' if items else '<p class="panel">New PDFs are coming soon.</p>') + FOOT)
 
 # ---- guides (SEO articles) ----
-GUIDES = load('guides.json', [])
-today_s = datetime.date.today().isoformat()
 import urllib.parse as _up
 def share_html(p, path):
     u = _up.quote(SITE + path, safe=''); t = _up.quote('%s | Sharpalign' % p['title'], safe='')
