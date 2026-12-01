@@ -1,18 +1,18 @@
 {
- "site": "https://sharpalign.com",
- "owner_email": "support@sharpalign.com",
-  "social": {
-  "instagram": "https://www.instagram.com/sharp_align/",
-  "youtube": "https://www.youtube.com/@sharp_align",
-  "facebook": "https://www.facebook.com/sharp_align",
-  "x": "https://x.com/sharp_align",
-  "pinterest": "https://www.pinterest.com/sharp_align/"
- }
+ "site": "https://sharpalign.shop",
+ "owner_email": "support@sharpalign.shop",
  "from_name": "Sharpalign",
  "ref_commission_pct": 10,
  "friend_discount_pct": 5,
  "credit_max_pct": 50,
  "hold_days": 7,
  "link_days": 30,
- "max_downloads": 10
+ "max_downloads": 10,
+ "social": {
+  "instagram": "https://www.instagram.com/sharp_align/",
+  "youtube": "https://www.youtube.com/@sharp_align",
+  "facebook": "https://www.facebook.com/sharp_align",
+  "x": "https://x.com/sharp_align",
+  "pinterest": "https://www.pinterest.com/sharp_align/"
+ }
 }
