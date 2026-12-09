@@ -105,3 +105,24 @@ Same rules as before (friend 5% off, buyer earns 10% as store credit, usable aft
 - Netlify's free plan has monthly usage limits. Check Netlify's current pricing page.
 - If someone is refunded, deduct their referral credit in the admin page, Credit.
 - The admin page has one password and no lock-out after wrong tries (each wrong try just waits 1.5 seconds). Use a long password.
+
+
+## SEO and content (added)
+- **Domain:** the site always uses https://sharpalign.shop (the old sharpalign.com placeholder is ignored). In Netlify, set SITE_URL to https://sharpalign.shop and make www redirect to the main domain. Use the same address in Google Search Console.
+- **Prices for Google:** product pages now list the price in every currency you set (INR, USD, EUR, GBP) in Google's data. No hreflang is used, because one page serves every country and the currency changes by visitor country.
+- **Reviews:** only reviews approved in the admin, and reviews in reviews.json marked "real": true, are shown to visitors and Google. Never add made-up reviews.
+- **Pages without a PDF/ZIP** are marked noindex until a file is uploaded, and are left out of the sitemap.
+- **Share picture:** static/og-default.jpg is used when a page has no cover. Replace it with your own 1200x630 picture if you like.
+- **Guides:** put a text file in the guides/ folder (see the three examples) and it becomes a page at /guides/<name>/, with Article data for Google, links to the right section and related products. Each file starts with title, description, category, date and optional product lines, then a blank line, then the article. Use ## for headings, - for bullets, **bold** and [text](/link/).
+- **Section text:** each section page has a short About text (ABOUT in build.py). Edit it freely.
+- **Descriptions:** the build log tells you which products have fewer than 150 words, and the admin form shows a live word count.
+- **Pictures and samples from files:** put pictures in gallery/<slug>/ (01.jpg, 02.jpg ...) for the Look inside gallery, and a free sample as private-pdfs/<slug>-sample.pdf.
+
+## Merged update (guides in admin, new home page, share buttons)
+- **Admin > Guides tab:** write a guide, see a live Google preview and a checklist, then publish. Guides under 250 words are hidden from Google until you expand them.
+- **Guides folder:** you can also add text files to `guides/` (9 are included). Both sources appear together under /guides/.
+- **Home page:** new top section with covers, "why Sharpalign" points, FAQ (also given to Google) and links to the newest guides.
+- **Share buttons** (WhatsApp, Telegram, Facebook) and a link to the section guide are on every product page.
+- **Social links:** add `"social": {"instagram": "https://...", "youtube": "https://..."}` to config.json and they appear in the footer and in Google data.
+- **Publish reminder:** the admin remembers that a publish is pending even if you close the page. It also checks that BUILD_HOOK_URL is a real Netlify build hook link and explains what to do if it is not.
+- **Sales plan:** see FUNNEL.md for the traffic, sample, offer and review routine.

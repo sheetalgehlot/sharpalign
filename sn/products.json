@@ -1,158 +1,180 @@
 [
  {
-  "slug": "the-sleepy-little-fox",
+  "slug": "omar-and-the-golden-boot-english-hindi",
   "cat": "kids",
-  "title": "The Sleepy Little Fox",
-  "price": 149,
-  "pages": 20,
-  "emoji": "🦊",
-  "color": "#3b82f6",
-  "short": "A 20-page bedtime story with big pictures for ages 2 to 5.",
-  "desc": "Follow a little fox who cannot fall asleep as he says goodnight to the forest.\nA calm story for bedtime, with simple words and big pictures.",
-  "added": "2026-10-18"
+  "title": "Omar and the Golden Boot (English + Hindi)",
+  "price": 350,
+  "prices": {
+   "USD": 9
+  },
+  "pages": 24,
+  "emoji": "⚽",
+  "color": "#1f7a3a",
+  "short": "A bilingual English and Hindi picture book for ages 4 to 8 about practice, patience and believing in yourself. 24 illustrated pages, PDF.",
+  "alt": "Cover of Omar and the Golden Boot: a smiling boy in a green number 10 shirt kicking a glowing golden football in a floodlit stadium",
+  "desc": "Omar and the Golden Boot is a bilingual English and Hindi picture book for children aged 4 to 8. It is Book 1 of the Little Champions Stories series, written and illustrated by Sheetal Gehlot.\nOmar loves soccer more than anything, but in his first real team match he freezes and misses the goal. That evening his grandma shares a family secret about practice. Omar draws three chalk squares on the garden wall (LEFT, TOP MIDDLE and RIGHT), kicks the ball ten times at each one every single day, and writes his score in a notebook. Week one is only 3 out of 10, but he keeps going. Slowly his weaker left foot catches up, he learns to look up and pass to his friend Lena, and on the biggest day of the season all that quiet practice shows.\nEvery page has the story in English and in हिन्दी, one below the other. Children can read in the language they know best, and families can practise Hindi reading together at bedtime.\nWhat is inside\n24 illustrated pages\n9 short story chapters\nEnglish and Hindi on every page\n3 Champion Tips (muscle memory, tracking progress, teamwork)\nChampion Words page with 10 key words in both languages\nTry It Yourself page with a 7-day practice tracker\nThe story shows children that skill grows from small, regular practice, that missing is part of learning, and that teamwork matters. It works as a bedtime story, a classroom read-aloud or a gift. You get a PDF that opens on any phone, tablet or computer, and you can print it for home use.",
+  "faq": [
+   {
+    "q": "What age is this picture book for?",
+    "a": "It is written for children aged 4 to 8. Younger children enjoy the pictures and being read to, and early readers can try the short chapters on their own."
+   },
+   {
+    "q": "Can I print the PDF?",
+    "a": "Yes. You can print it at home for your own family or classroom. Please do not share or resell the file."
+   },
+   {
+    "q": "Is the Hindi text on every page?",
+    "a": "Yes. Every chapter shows the English text and the Hindi (हिन्दी) text together, so children can read in either language."
+   },
+   {
+    "q": "Is this book part of a series?",
+    "a": "Yes. Omar and the Golden Boot is Book 1 of the Little Champions Stories series. More stories about curiosity, practice and never giving up are planned."
+   }
+  ],
+  "added": "2026-11-08"
  },
  {
-  "slug": "abc-rhymes-for-tiny-voices",
+  "slug": "omar-and-the-golden-boot-english",
   "cat": "kids",
-  "title": "ABC Rhymes for Tiny Voices",
-  "price": 99,
-  "pages": 26,
-  "emoji": "🔤",
-  "color": "#f59e0b",
-  "short": "Twenty-six short rhymes, one for each letter, to sing together.",
-  "desc": "One short, playful rhyme for every letter of the alphabet.\nGreat for toddlers learning letters and for sing-along time.",
-  "added": "2026-10-18"
+  "title": "Omar and the Golden Boot (English)",
+  "price": 350,
+  "prices": {
+   "USD": 9
+  },
+  "pages": 24,
+  "emoji": "⚽",
+  "color": "#1f7a3a",
+  "short": "An illustrated English picture book for ages 4 to 8 about practice, patience and never giving up. 24 pages, PDF.",
+  "alt": "Cover of Omar and the Golden Boot: a smiling boy in a green number 10 shirt kicking a glowing golden football in a floodlit stadium",
+  "desc": "Omar and the Golden Boot is an illustrated English picture book for children aged 4 to 8. It is Book 1 of the Little Champions Stories series, written and illustrated by Sheetal Gehlot.\nOmar loves soccer more than anything, but in his first real team match he freezes and misses the goal. That evening his grandma shares a family secret about practice. Omar draws three chalk squares on the garden wall (LEFT, TOP MIDDLE and RIGHT), kicks the ball ten times at each one every single day, and writes his score in a notebook. Week one is only 3 out of 10, but he keeps going. Slowly his weaker left foot catches up, he learns to look up and pass to his friend Lena, and on the biggest day of the season all that quiet practice shows.\nThe text is short and warm, with large type and a full-page picture for every chapter, so it is easy to read aloud and easy for early readers to follow.\nWhat is inside\n24 illustrated pages\n9 short story chapters\n3 Champion Tips (muscle memory, tracking progress, teamwork)\nChampion Words page with simple meanings\nTry It Yourself page with a 7-day practice tracker\nThe story shows children that skill grows from small, regular practice, that missing is part of learning, and that teamwork matters. It works as a bedtime story, a classroom read-aloud or a gift. You get a PDF that opens on any phone, tablet or computer, and you can print it for home use. If you would like the Hindi text too, choose the English + Hindi edition.",
+  "faq": [
+   {
+    "q": "What age is this picture book for?",
+    "a": "It is written for children aged 4 to 8. Younger children enjoy the pictures and being read to, and early readers can try the short chapters on their own."
+   },
+   {
+    "q": "Can I print the PDF?",
+    "a": "Yes. You can print it at home for your own family or classroom. Please do not share or resell the file."
+   },
+   {
+    "q": "Is there a Hindi version?",
+    "a": "Yes. The English + Hindi edition of Omar and the Golden Boot has the story in both languages on every page. You can find it in the Kids section."
+   },
+   {
+    "q": "Is this book part of a series?",
+    "a": "Yes. Omar and the Golden Boot is Book 1 of the Little Champions Stories series. More stories about curiosity, practice and never giving up are planned."
+   }
+  ],
+  "added": "2026-11-08"
  },
  {
-  "slug": "my-first-100-words",
-  "cat": "kids",
-  "title": "My First 100 Words",
-  "price": 129,
-  "pages": 30,
-  "emoji": "🐘",
-  "color": "#10b981",
-  "short": "Picture flashcards for animals, food, colours and family.",
-  "desc": "A hundred everyday words with bright pictures, sorted by theme.\nPrint the pages as flashcards or read them on a tablet.",
-  "added": "2026-10-18"
- },
- {
-  "slug": "15-minute-indian-dinners",
+  "slug": "christmas-dough-magic-30-eggless-christmas-doughs",
   "cat": "cooking",
-  "title": "15-Minute Indian Dinners",
-  "price": 249,
+  "title": "Christmas Dough Magic: 30 Eggless Christmas Doughs",
+  "price": 399,
+  "prices": {
+   "USD": 9
+  },
   "pages": 48,
-  "emoji": "🍛",
-  "color": "#d9480f",
-  "short": "Forty quick weeknight recipes with a shopping list for each.",
-  "desc": "Forty dinners that take about fifteen minutes, from dal to dry sabzis.\nEach recipe has a printable shopping list.",
-  "added": "2026-10-18"
+  "emoji": "🎄",
+  "color": "#b3261e",
+  "short": "A 48-page eggless Christmas baking book with 30 doughs: cookies, breads, pastry, no-bake treats and craft doughs, plus planners and checklists. PDF.",
+  "alt": "Cover of Christmas Dough Magic, a cookbook with 30 eggless Christmas dough recipes",
+  "desc": "Christmas Dough Magic is a 48-page PDF cookbook with 30 eggless doughs for the holiday season. Every recipe is written without eggs, with preparation time, chill or rise time, how much it makes and the bake time, so you can plan your Christmas baking calmly.\nThe 30 doughs cover everything on a Christmas table: classic cut-out sugar cookie and gingerbread dough, buttery shortbread, thumbprint and snowball cookies, spritz and peppermint chocolate cookies, soft cinnamon roll and dinner roll dough, stollen, a cardamom braid and a pull-apart Christmas tree bread, pie crust, rough puff, cream cheese and sweet tart pastry, cheese straws, edible cookie dough bites, marzipan, truffle doughs and a gingerbread house dough.\nFour extra recipes are craft doughs for ornaments and play: salt dough, cinnamon applesauce dough, Christmas play dough and baking soda snow clay. These four are clearly marked as not edible.\nBeyond the recipes you also get a short dough science guide, a make-ahead plan, a four-week Christmas baking countdown, pantry, flavour and equipment checklists, a dough storage guide with fridge and freezer times, a troubleshooting page, measurement conversions, and printable pages for your own baking plan, shopping list and baking diary.\nWhat is inside\n48 pages in PDF format\n30 eggless doughs\nMake-ahead plan and countdown checklist\nDough storage guide\nTroubleshooting page\nMeasurement conversions\nBaking plan, shopping list and diary pages\nPlease check ingredient labels for allergens such as nuts, dairy and gluten before you bake. The PDF opens on any phone, tablet or computer and can be printed for your kitchen.",
+  "faq": [
+   {
+    "q": "Are all the doughs really eggless?",
+    "a": "Yes. All 30 doughs are written without eggs. Check each ingredient label at home, because some packaged foods can contain egg."
+   },
+   {
+    "q": "Can I eat all 30 doughs?",
+    "a": "No. Recipes 27 to 30 (salt dough ornaments, cinnamon applesauce dough, play dough and baking soda snow clay) are craft doughs and are marked not edible. The other 26 are for eating."
+   },
+   {
+    "q": "Can I make the dough ahead and freeze it?",
+    "a": "The book includes a make-ahead plan and a storage guide that shows how long each dough keeps in the fridge and the freezer."
+   },
+   {
+    "q": "Do I need special equipment?",
+    "a": "No. An equipment checklist is included. The must-haves are baking sheets, parchment paper, a rolling pin, cookie cutters, mixing bowls and measuring tools."
+   }
+  ],
+  "added": "2026-11-08"
  },
  {
-  "slug": "healthy-tiffin-ideas",
-  "cat": "cooking",
-  "title": "Healthy Tiffin Ideas",
-  "price": 199,
-  "pages": 36,
-  "emoji": "🥗",
-  "color": "#2f9e44",
-  "short": "Thirty lunchbox recipes for kids and office, with prep tips.",
-  "desc": "Thirty lunchbox ideas that stay fresh until lunchtime.\nIncludes make-ahead tips for busy mornings.",
-  "added": "2026-10-18"
+  "slug": "3d-walkthrough-website-template",
+  "cat": "websites",
+  "title": "3D Walkthrough Website Template for Architects & Interior Designers",
+  "price": 30000,
+  "prices": {
+   "USD": 500
+  },
+  "pages": 1,
+  "emoji": "🏛️",
+  "color": "#ffb347",
+  "short": "A scroll-controlled 3D website where visitors walk through your rooms and see your own photos on the walls. Edit one text file and swap photos. ZIP download.",
+  "alt": "3D walkthrough website template: a room with a glowing ceiling of hanging lamps, rendered in 3D in the browser",
+  "desc": "A 3D walkthrough website for architects, interior designers and builders. Visitors scroll the page to walk through your rooms in 3D, and your own project photos hang on the walls, so they feel your work instead of just looking at a gallery.\nThe opening screen shows your building by day and, as people scroll, turns it into night before they step inside. Then they pass through five rooms: a pooja or entrance room with a jaali screen, a living room with a fluted TV wall, a bedroom with a slatted headboard, a room with a mandala ceiling, and a final wall with your glowing logo. Six scroll screens carry your own headings and short descriptions.\nYou do not need to code. You open one file, config.js, and type your studio name, tagline, accent colour, contact details and the six screen texts between quotes. Then you replace the sample photos in the images folder with yours. Contact buttons for WhatsApp, phone, Instagram, email and Google Maps appear only when you fill them in. Setting it up takes about fifteen minutes with the included setup guide.\nWhat you get in the ZIP\nindex.html (the website, do not edit)\nconfig.js (your name, colours, contact details and text)\nimages folder with 15 sample photos to replace\nREADME.html with a step-by-step setup guide\nLICENSE.txt\nGood to know: the 3D effect loads the three.js library and Google Fonts from the internet, so visitors need an internet connection. The preview pictures are real screenshots of the template running with its sample placeholder photos. Upload the whole folder to any web hosting such as Netlify, cPanel or GitHub Pages. Do not preview it by double-clicking index.html, because browsers block the 3D photos from a local file. Use the free Live Server extension in VS Code, or upload it to preview.",
+  "faq": [
+   {
+    "q": "Do I need to know coding?",
+    "a": "No. You change one text file, config.js, and replace the photos. The included guide explains each setting in plain language."
+   },
+   {
+    "q": "Why can I not just double-click index.html?",
+    "a": "Browsers block photos from loading in 3D when a page is opened as a local file. Upload the folder to a host, or use the free Live Server extension in VS Code to preview."
+   },
+   {
+    "q": "Which hosting works?",
+    "a": "Any static website hosting: Netlify, cPanel or FTP hosting, GitHub Pages, Vercel or Cloudflare Pages. No database or server code is needed."
+   },
+   {
+    "q": "Can I use my own photos and colours?",
+    "a": "Yes. Replace the images in the images folder (JPG, about 1600 pixels wide) and change the accent colour and text in config.js."
+   },
+   {
+    "q": "Does it need the internet?",
+    "a": "The page loads the three.js library and Google Fonts from the internet, so visitors need a connection."
+   }
+  ],
+  "added": "2026-11-08"
  },
  {
-  "slug": "eggless-baking-basics",
-  "cat": "cooking",
-  "title": "Eggless Baking Basics",
-  "price": 229,
-  "pages": 40,
-  "emoji": "🧁",
-  "color": "#c2255c",
-  "short": "Cakes, cookies and bread without eggs, step by step.",
-  "desc": "Learn eggless cakes, cookies and bread with simple steps and common ingredients.\nPerfect for beginners.",
-  "added": "2026-10-18"
- },
- {
-  "slug": "30-day-manifestation-journal",
-  "cat": "journals",
-  "title": "30-Day Manifestation Journal",
-  "price": 199,
-  "pages": 40,
-  "emoji": "✨",
-  "color": "#7c6bc4",
-  "short": "Daily prompts, affirmations and a weekly check-in. Print or type.",
-  "desc": "Thirty days of guided prompts to set clear intentions and build a daily habit.\nPrint the pages or type directly into the PDF.",
-  "added": "2026-10-18"
- },
- {
-  "slug": "gratitude-journal",
-  "cat": "journals",
-  "title": "Gratitude Journal",
-  "price": 149,
-  "pages": 32,
-  "emoji": "🌿",
-  "color": "#0f766e",
-  "short": "Three-line daily pages that take under five minutes.",
-  "desc": "A simple daily page to note three things you are grateful for.\nQuick to fill in and easy to keep up.",
-  "added": "2026-10-18"
- },
- {
-  "slug": "daily-reset-planner",
-  "cat": "journals",
-  "title": "Daily Reset Planner",
-  "price": 179,
-  "pages": 36,
-  "emoji": "📓",
-  "color": "#be4b7a",
-  "short": "Plan your day, track habits and note one win each evening.",
-  "desc": "Morning planning, habit tracking and an evening reflection on one page.\nPrint as many copies as you need for your own use.",
-  "added": "2026-10-18"
- },
- {
-  "slug": "sample-novel-one",
-  "cat": "novels",
-  "title": "Sample Novel One",
-  "price": 199,
-  "pages": 220,
-  "emoji": "📖",
-  "color": "#334e8a",
-  "short": "Replace this sample with the real short description of your novel.",
-  "desc": "Replace this text with the story blurb of your novel.\nUse the admin page to add your real novels, then remove this sample.",
-  "added": "2026-10-18"
- },
- {
-  "slug": "sample-novel-two",
-  "cat": "novels",
-  "title": "Sample Novel Two",
-  "price": 249,
-  "pages": 260,
-  "emoji": "🌊",
-  "color": "#7a2e4d",
-  "short": "Replace this sample with the real short description of your novel.",
-  "desc": "Replace this text with the story blurb of your novel.\nUse the admin page to add your real novels, then remove this sample.",
-  "added": "2026-10-18"
- },
- {
-  "slug": "sample-trading-guide-one",
-  "cat": "trading",
-  "title": "Sample Trading Guide One",
-  "price": 299,
-  "pages": 40,
-  "emoji": "📈",
-  "color": "#15803d",
-  "short": "Replace this sample with the real short description of your trading guide.",
-  "desc": "Replace this text with a clear description of what your guide teaches.\nUse the admin page to add your real trading guides, then remove this sample.",
-  "added": "2026-10-18"
- },
- {
-  "slug": "sample-trading-guide-two",
-  "cat": "trading",
-  "title": "Sample Trading Guide Two",
-  "price": 249,
-  "pages": 40,
-  "emoji": "📊",
-  "color": "#0e7490",
-  "short": "Replace this sample with the real short description of your trading guide.",
-  "desc": "Replace this text with a clear description of what your guide teaches.\nUse the admin page to add your real trading guides, then remove this sample.",
-  "added": "2026-10-18"
+  "slug": "ecommerce-webstore-template",
+  "cat": "websites",
+  "title": "E-commerce Webstore Website Template (Cart, Checkout, Gift Boxes)",
+  "price": 30000,
+  "prices": {
+   "USD": 500
+  },
+  "pages": 1,
+  "emoji": "🛒",
+  "color": "#0f3d2e",
+  "short": "A ready-made online store website: product catalogue, cart, checkout, customer accounts, gift-box builder, blend builder and hidden admin panel. ZIP download.",
+  "alt": "E-commerce webstore website template home page showing product jars, a mix builder and a gift box offer",
+  "desc": "A ready-made online store website you can set up in about fifteen minutes without coding. It is designed for small brands that sell packed products such as snacks, spices, ghee, tea or gifts.\nThe store includes a product catalogue with filters and offer prices, a cart and checkout, customer accounts with saved addresses and order tracking, a gift-box builder for combo offers, a Mix Studio where customers build their own blend, and a hidden admin panel. You choose the address and PIN of the admin panel, and use it to create best-selling gift boxes and to mark orders as packed, shipped or delivered.\nYou set the store up by editing two files. In config.js you enter your brand name, colours, WhatsApp number, shipping rules and texts. In products.js you replace the eight sample products with your own by copying and pasting product blocks. Product photos go in the assets/images folder, and a coloured jar is drawn automatically for any product without a photo. You can turn off the modules you do not need.\nHow orders reach you: when a customer places an order, WhatsApp opens with the full order ready to send to your number, with the items, total, name, phone and address. Developers can also use the onOrderPlaced function in config.js to send orders to a server, a Google Sheet or a payment gateway.\nWhat you get in the ZIP\nindex.html (the store, do not edit)\nconfig.js (your settings)\nproducts.js (your products)\nassets folder (store engine, design and images)\nREADME.md with the setup guide\nLICENSE.txt\nGood to know: this is a front-end template, so it has no online payment or database built in. Orders arrive on WhatsApp, and you can connect a payment service through the onOrderPlaced function. It runs on any static hosting such as Netlify, cPanel, GitHub Pages or Vercel.",
+  "faq": [
+   {
+    "q": "Does it take online payments?",
+    "a": "Not built in. Orders reach you as a WhatsApp message with all details, and a developer can connect a payment gateway through the onOrderPlaced function in config.js."
+   },
+   {
+    "q": "Do I need a server or a database?",
+    "a": "No. It is a static website, so any normal hosting works: Netlify, cPanel, GitHub Pages, Vercel or Cloudflare Pages."
+   },
+   {
+    "q": "Can I add my own products and photos?",
+    "a": "Yes. Edit products.js and put your photos in assets/images. Without a photo the store draws a coloured jar for the product."
+   },
+   {
+    "q": "Is there an admin panel?",
+    "a": "Yes. A hidden admin page opens from an address and PIN that you set in config.js. Use it to create gift boxes and update order status."
+   },
+   {
+    "q": "Can I change the colours and name?",
+    "a": "Yes. Brand name, colours, WhatsApp number, shipping and texts are all in config.js."
+   }
+  ],
+  "added": "2026-11-08"
  }
 ]

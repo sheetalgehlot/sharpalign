@@ -7,7 +7,7 @@ function login(){$('#nav').hidden=true;$('#bn').innerHTML='';
  $('#app').innerHTML='<div class="box"><h2>Log in</h2><input id="pw" type="password" placeholder="Admin password" autocomplete="current-password"><button id="go">Log in</button> <span id="lm" class="mu"></span></div><div class="box"><h2>Set or reset password</h2><p class="mu">First time, or forgot it? Choose a new password here. As the setup key, type your <b>TOKEN_SECRET</b> value from Netlify (the long random text you made up).</p><label>Setup key (TOKEN_SECRET)</label><input id="sk" type="password" autocomplete="off"><label>New password (6 or more characters)</label><input id="np" type="password" autocomplete="new-password"><button id="sp">Save password and log in</button> <span id="sm" class="mu"></span></div>';
  const go=async()=>{const r=await api('login',{password:$('#pw').value});r.ok?start():$('#lm').textContent=r.error||'Failed'};$('#go').onclick=go;$('#pw').onkeydown=e=>{if(e.key==='Enter')go()};
  $('#sp').onclick=async()=>{const r=await api('setpw',{key:$('#sk').value,password:$('#np').value});r.ok?start():$('#sm').textContent=r.error||'Failed'}}
-function banner(m){$('#bn').innerHTML=m&&m.dirty?'<div class="pub"><b>Guide changes saved.</b> They are not on the website yet. <button data-a="publish">Publish now</button> <span id="pubm"></span></div>':''}
+function banner(m){$('#bn').innerHTML=m&&m.dirty?'<div class="pub"><b>Changes saved.</b> Guides need a publish to appear on the website. <button data-a="publish">Publish now</button> <button class="g" data-a="undirty">Hide</button> <span id="pubm"></span></div>':''}
 const refresh=()=>api('me').then(banner).catch(()=>{});
 async function start(){await refresh();$('#nav').hidden=false;show(tab)}
 function show(t){tab=t;document.querySelectorAll('#nav [data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t));setNav();({home,orders,products,guides,prices,bundles,reviews,credit,ranking,waitlist})[t]()}
@@ -136,7 +136,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  if(a==='newg'){openGuide({});return}if(a==='closeg'){$('#gform').innerHTML='';return}
  if(a==='editg'){openGuide(window._gd.find(x=>x.slug===s));return}
  if(a==='delg'&&confirm('Delete this guide? It disappears from the website after the next publish.')){await api('guidedel',{slug:s});await refresh();guides();return}
- if(a==='publish'){b.disabled=true;$('#pubm').textContent='Publishing…';const r=await api('publish',{});$('#pubm').textContent=r.ok?'Done. The website updates in about a minute.':(r.error||'Failed');if(r.ok)setTimeout(refresh,2500);return}
+ if(a==='undirty'){await api('undirty',{});refresh();return}
+ if(a==='publish'){b.disabled=true;$('#pubm').textContent='Publishing…';const r=await api('publish',{});$('#pubm').textContent=r.ok?'Done. The website updates in about a minute.':(r.error||'Failed');b.disabled=false;if(r.ok)setTimeout(refresh,2500);return}
  if(a==='bulk'){bulkUpload();return}
  if(a==='bfor'){const f=$('#bf');f.elements.starts.value='';f.elements.ends.value=dtl(Date.now()+(+b.dataset.h)*36e5);return}
  if(a==='bedit'){const x=(window._bl||[]).find(y=>y.id===b.dataset.i),f=$('#bf');if(!x)return;const pr=x.prices||{};f.elements.id.value=x.id;f.elements.cat.value=x.cat;f.elements.title.value=x.title||'';f.elements.text.value=x.text||'';f.elements.price.value=x.price;f.elements.pUSD.value=pr.USD||'';f.elements.pEUR.value=pr.EUR||'';f.elements.pGBP.value=pr.GBP||'';f.elements.starts.value=dtl(x.starts);f.elements.ends.value=dtl(x.ends);f.elements.active.checked=x.active!==false;$('#bt').textContent='Edit: '+(x.title||x.cat);scrollTo(0,0);return}

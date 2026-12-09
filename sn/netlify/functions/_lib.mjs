@@ -21,7 +21,7 @@ export async function catalog(){
  const s=store(),g=async(k,d)=>(await s.get(k,{type:'json'}))||d;
  const [ap,pd,cv,rm,sm,gl]=await Promise.all([g('adm/products',[]),g('adm/pdfs',{}),g('adm/covers',{}),g('adm/removed',[]),g('adm/samples',{}),g('adm/gallery',{})]);
  const out={};
- for(const [k,v] of Object.entries(P)){if(rm.includes(k))continue;out[k]={...v,pdf:!!(v.pdf||pd[k]),cover:!!cv[k],source:'file',pdfmeta:pd[k]||null,sample:!!sm[k],gallery:gl[k]||[]};}
+ for(const [k,v] of Object.entries(P)){if(rm.includes(k))continue;out[k]={...v,pdf:!!(v.pdf||pd[k]),cover:!!cv[k],source:'file',pdfmeta:pd[k]||null,sample:!!(sm[k]||v.sample),gallery:gl[k]||[]};}
  for(const p of ap){const old=P[p.slug];out[p.slug]={title:p.title,price:p.price,prices:p.prices||{},img:old&&old.img,cat:p.cat,short:p.short,demo:p.demo,emoji:p.emoji,color:p.color,added:p.added,pdf:!!(pd[p.slug]||(old&&old.pdf)),cover:!!cv[p.slug],rec:p,source:'admin',pdfmeta:pd[p.slug]||null,sample:!!sm[p.slug],gallery:gl[p.slug]||[]};}
  CATC=out;CATT=Date.now();return out;}
 export const productA=async s=>{const c=await catalog();return Object.hasOwn(c,s)?c[s]:null;};
@@ -142,12 +142,11 @@ export async function servePdf(slug,s,count,inline,kind='pdf'){
  if(m&&m.ext==='zip')ext='zip';
  if(m){await count();let i=0;
   return new Response(new ReadableStream({async pull(c){if(i>=m.parts){c.close();return;}const b=await s.get(`${kind==='sample'?'sample':'pdf'}/${slug}/${i++}`,{type:'arrayBuffer'});if(!b){c.error(new Error('missing part'));return;}c.enqueue(new Uint8Array(b));}}),{headers:H(m.size)});}
- if(kind==='sample')return new Response('No sample for this PDF yet.',{status:404});
  const here=path.dirname(new URL(import.meta.url).pathname),cands=[];
- for(const e of ['pdf','zip'])for(const base of [path.join(process.env.LAMBDA_TASK_ROOT||'/var/task','private-pdfs'),path.join(process.cwd(),'private-pdfs'),path.join(here,'../../private-pdfs')])cands.push(path.join(base,slug+'.'+e));
+ for(const e of ['pdf','zip'])for(const base of [path.join(process.env.LAMBDA_TASK_ROOT||'/var/task','private-pdfs'),path.join(process.cwd(),'private-pdfs'),path.join(here,'../../private-pdfs')])cands.push(path.join(base,slug+(kind==='sample'?'-sample':'')+'.'+e));
  const f=cands.find(existsSync);
  if(f&&f.endsWith('.zip'))ext='zip';
- if(!f)return new Response('File not found. Please contact us.',{status:404});
+ if(!f)return new Response(kind==='sample'?'No sample for this item yet.':'File not found. Please contact us.',{status:404});
  await count();
  return new Response(Readable.toWeb(createReadStream(f)),{headers:H(statSync(f).size)});
 }

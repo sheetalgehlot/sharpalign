@@ -96,7 +96,9 @@ export default async (req,context)=>{
  if(a==='cover'){const sl=q('slug'),buf=await req.arrayBuffer(),b=Buffer.from(buf);
   if(!SLUG.test(sl)||buf.byteLength>9e5||b[0]!==0xFF||b[1]!==0xD8)return json({error:'Cover must be a JPEG under 900 KB'},400);
   await s.set('cover/'+sl,buf);const cv=await g('adm/covers',{});cv[sl]=1;await s.setJSON('adm/covers',cv);await mark();return json({ok:true});}
+ if(a==='undirty'){await s.setJSON('adm/dirty',{v:false});return json({ok:true});}
  if(a==='publish'){const h=env('BUILD_HOOK_URL');if(!h)return json({error:'BUILD_HOOK_URL is not set. In Netlify, open Deploys and press Trigger deploy instead.'},400);
-  const r=await fetch(h,{method:'POST'});if(!r.ok)return json({error:'Netlify refused the publish request'},502);await s.setJSON('adm/dirty',{v:false});return json({ok:true});}
+  if(!/^https:\/\/api\.netlify\.com\/build_hooks\/[A-Za-z0-9]+/.test(h))return json({error:'BUILD_HOOK_URL does not look like a Netlify build hook. It must start with https://api.netlify.com/build_hooks/ . In Netlify open Site configuration > Build & deploy > Build hooks, add a new hook, paste its full link into BUILD_HOOK_URL, then deploy again.'},400);
+  const r=await fetch(h+(h.includes('?')?'&':'?')+'trigger_title='+encodeURIComponent('Published from admin'),{method:'POST',headers:{'content-type':'application/json'},body:'{}'}).catch(()=>null);if(!r)return json({error:'Could not reach Netlify. Try again in a minute.'},502);if(!r.ok)return json({error:'Netlify answered '+r.status+'. The build hook link is old, deleted or from another site. In Netlify create a NEW build hook, paste its full link into BUILD_HOOK_URL, then deploy again. Until then, press Trigger deploy in Netlify.'},502);await s.setJSON('adm/dirty',{v:false});return json({ok:true});}
  return json({error:'unknown'},404);
 };

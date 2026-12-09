@@ -6,9 +6,9 @@ Attract people with free, useful content -> send them to ONE specific product pa
 ## 1. Traffic sources
 
 ### Google SEO (slow, free, lasts)
-- The site now has a **/guides/** section (6 starter articles). Each one targets a search people really type, for example "15 minute Indian dinner ideas" or "gratitude journal prompts".
+- The site has a **/guides/** section (9 articles to start). Each one targets a search people really type, for example "15 minute Indian dinner ideas" or "gratitude journal prompts".
 - Each guide links to the matching product category. That is the path: Google -> guide -> product.
-- Add **2 new guides per month**. Edit `guides.json` (slug, cat, title, desc, body). Use `## ` for headings. Aim for 600+ words each (the starter ones are short; expand them).
+- Add **2 new guides per month**. Easiest: open the admin page, choose the **Guides** tab, write the article and press Publish (it goes live after the next publish). You can also add a text file in the `guides/` folder. Articles shorter than 250 words are hidden from Google until you expand them; aim for 600+.
 - Add real, longer descriptions (200+ words) to every product in the admin page.
 - Submit `https://sharpalign.shop/sitemap.xml` in Google Search Console after every deploy.
 
@@ -25,7 +25,7 @@ Pick ONE platform per niche so you do not spread thin:
 ## 2. The landing step
 - Never send people to the home page from an ad or post. Send them to the **product page** (best) or the **category page**.
 - Use tracking links so you can see what works. Example:
-  `https://sharpalign.shop/cooking/15-minute-indian-dinners/?utm_source=instagram&utm_medium=reel&utm_campaign=cooking-launch`
+  `https://sharpalign.shop/cooking/christmas-dough-magic-30-eggless-christmas-doughs/?utm_source=instagram&utm_medium=reel&utm_campaign=christmas-launch`
 - Put that link in your bio, or use a link tool such as Linktree pointing to your best 3 products.
 
 ## 3. Convert them
@@ -56,7 +56,7 @@ Roughly: 100 buyers need about 4,000 visitors. Fix the weakest step first, not a
 
 ## 7. Before you launch (checklist)
 - [ ] Upload every PDF and cover image (without them, pages show "Out of stock" to Google).
-- [ ] Set `owner_email` in `config.json` (it still says you@sharpalign.shop).
+- [ ] Set `owner_email` in `config.json` (it may still say you@sharpalign.shop; or set OWNER_EMAIL in Netlify).
 - [ ] Add your social links in `config.json` under `social`.
 - [ ] Turn on Razorpay international payments if you want USD/EUR/GBP sales.
 - [ ] Show only REAL reviews. Fake reviews can cause a Google penalty and legal trouble.
