@@ -1,5 +1,8 @@
 (()=>{
 const g=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}},s=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const root=document.documentElement;root.classList.add('no-rank');
+const DS={popup:true,popup_delay:4,popup_pages:'all',popup_hours:8,popup_kicker:'Limited-time offer',banner:true,ranking:false,founders:false};
+const dsReady=fetch('/api/display').then(r=>r.json()).then(x=>{Object.assign(DS,x);if(DS.ranking)root.classList.remove('no-rank');if(DS.banner===false){const b=document.querySelector('.bar');if(b)b.remove()}}).catch(()=>{});
 const C=window.SA_CAMP,P=(C&&C.phases)||{},N=(C&&C.names)||{},inr=n=>'₹'+Number(n).toLocaleString('en-IN'),dt=ms=>new Date(ms).toLocaleDateString('en-IN',{day:'numeric',month:'short'});
 const st=(c,n=Date.now())=>{const f=P[c];return !f?'open':n<f.open?'soon':n<f.end?'launch':'after'};
 const T=ms=>{const x=Math.max(0,Math.floor((ms-Date.now())/1e3)),d=Math.floor(x/86400),h=Math.floor(x%86400/3600),m=Math.floor(x%3600/60);return(d?d+'d ':'')+h+'h '+m+'m '+(x%60)+'s'};
@@ -18,13 +21,13 @@ window.SA={C,inr,dt,money:(n,c)=>money(n,c),
   if(d.unlock&&d.unlock.until>Date.now())return '<p class="offer">🏆 Unlocked! All '+d.cat+' books are '+(rw?rtxt(rw[1]):'')+' for you until '+dt(d.unlock.until)+'.</p>';
   let h='';if(d.on&&rw){const n=d.refs||0,need=d.need,pc=Math.min(100,Math.round(n/need*100));
    h+='<p><b>'+n+' of '+need+'</b> friends bought through your link. '+Math.max(0,need-n)+' more to unlock '+rtxt(rw[1])+' on all '+d.cat+' books.</p><div class="pbar"><div class="pfill" style="width:'+pc+'%"></div></div><p class="note">Offer ends in <b class="sa-t" data-to="'+d.until+'"></b></p>'}
-  if(Date.now()<C.rank_end)h+='<p class="note">Total referrals: <b>'+(d.total||0)+'</b>. Leaderboard closes in <b class="sa-t" data-to="'+C.rank_end+'"></b>. <a href="/leaderboard/">See prizes</a></p>';return h},
+  if(DS.ranking&&Date.now()<C.rank_end)h+='<p class="note">Total referrals: <b>'+(d.total||0)+'</b>. Leaderboard closes in <b class="sa-t" data-to="'+C.rank_end+'"></b>. <a href="/leaderboard/">See prizes</a></p>';return h},
  share:ln=>{const l=live(),m=(l?'Sharpalign '+N[l[0]]+' launch offer: '+offer(l[1])+' until '+dt(l[1].end)+'. ':'I love these PDFs from Sharpalign. ')+'My link: '+ln;
   return '<p><a class="cta" href="https://wa.me/?text='+encodeURIComponent(m)+'">WhatsApp</a> <a class="cta" href="https://t.me/share/url?url='+encodeURIComponent(ln)+'&text='+encodeURIComponent(m)+'">Telegram</a> <button class="cta" data-copy="'+m.replace(/"/g,'&quot;')+'">Copy message</button></p>'}};
 document.addEventListener('click',e=>{const m=e.target.closest('[data-more]');if(m){const d=document.getElementById(m.dataset.more);if(d){d.classList.toggle('open');m.textContent=d.classList.contains('open')?'Show less':'Read more'}return}const b=e.target.closest('[data-copy]');if(b){try{navigator.clipboard.writeText(b.dataset.copy)}catch(x){}b.textContent='Copied ✓'}});
 // ---- top bar + timers ----
 const bar=document.createElement('div');bar.className='bar';let cur='';
-const render=()=>{if(!C)return;const l=live(),nx=Object.entries(P).filter(([c,f])=>Date.now()<f.open).sort((a,b)=>a[1].open-b[1].open)[0];let h='';
+const render=()=>{if(!C)return;if(DS.banner===false){bar.remove();return}const l=live(),nx=Object.entries(P).filter(([c,f])=>Date.now()<f.open).sort((a,b)=>a[1].open-b[1].open)[0];let h='';
  if(l){const[c,f]=l;h='🎉 <b>'+N[c]+' launch offer:</b> '+offer(f)+((f.reward_price||f.reward_pct)?' · refer '+C.unlock_referrals+' friends → '+(CUR==='INR'||f.reward_pct?rtxt(f):'a bigger discount'):'')+' · ends in <b class="sa-t" data-to="'+f.end+'"></b> · <a href="/'+c+'/">Shop</a>'}
  else if(nx){const[c,f]=nx;h='⏳ <b>'+N[c]+'</b> opens in <b class="sa-t" data-to="'+f.open+'"></b> · <a href="/'+c+'/">'+(f.waitlist_required?'Join the waitlist':'Get notified')+'</a>'}
  if(h!==cur){cur=h;if(h){bar.innerHTML=h;if(!bar.isConnected)document.body.prepend(bar)}else bar.remove()}
@@ -90,21 +93,26 @@ document.addEventListener('click',e=>{const im=e.target.closest&&e.target.closes
 // ---- section bundle popup (price and timer are set in the admin page) ----
 (async()=>{
  if(/^\/(thank-you|credit|cart)\//.test(location.pathname))return;
+ await dsReady;const pv=/[?&]bdpreview=1/.test(location.search);
+ if(DS.popup===false&&!pv)return;
+ {const pa=location.pathname,shop=pa==='/'||/^\/(kids|cooking|journals|novels|trading|websites)(\/|$)/.test(pa);if(!pv&&((DS.popup_pages==='home'&&pa!=='/')||(DS.popup_pages==='shop'&&!shop)))return}
  let d;try{d=await (await fetch('/api/bundles?cur='+g('sa_cur'))).json()}catch(e){return}
- const list=(d.items||[]).filter(x=>!g('sa_bdbuy_'+x.id)&&(!x.ends||x.ends>Date.now()));
+ const list=(d.items||[]).filter(x=>(pv||!g('sa_bdbuy_'+x.id))&&(!x.ends||x.ends>Date.now()));
  if(!list.length)return;
  list.sort((x,y)=>((y.cat===cat)-(x.cat===cat))||((x.ends||9e15)-(y.ends||9e15)));
- const b=list[0],m=v=>money(v,b.currency);
- const html='<div class="bbox"><button class="bx" type="button" aria-label="Close">✕</button>'+(b.thumbs.length?'<div class="bthumbs">'+b.thumbs.map(u=>'<img src="'+esc(u)+'" alt="">').join('')+'</div>':'')
-  +'<h3>'+esc(b.title)+'</h3><p>'+esc(b.text||('Get all '+b.count+' '+b.catName+' '+(b.noun||'PDFs')+' together'))+'</p>'
-  +'<p class="bprice">'+(b.worth&&b.worth>b.price?'<s>'+m(b.worth)+'</s> ':'')+m(b.price)+'</p>'
+ list.splice(3);let k=0,b=list[0];const m=v=>money(v,b.currency);
+ const build=()=>{b=list[k];return '<div class="bbox"><button class="bx" type="button" aria-label="Close">✕</button>'+(b.thumbs.length?'<div class="bthumbs">'+b.thumbs.map(u=>'<img src="'+esc(u)+'" alt="">').join('')+'</div>':'')
+  +'<p class="bkick">'+esc(DS.popup_kicker||'Limited-time offer')+'</p>'+(list.length>1?'<div class="btabs">'+list.map((x,i)=>'<button type="button" class="btab'+(i===k?' on':'')+'" data-k="'+i+'">'+esc(x.catName+' · '+money(x.price,x.currency))+'</button>').join('')+'</div>':'')+'<h3>'+esc(b.title)+'</h3><p>'+esc(b.text||('Get all '+b.count+' '+b.catName+' '+(b.noun||'PDFs')+' together'))+'</p>'
+  +'<p class="bprice">'+(b.worth&&b.worth>b.price?'<s>'+m(b.worth)+'</s> ':'')+m(b.price)+'</p>'+(b.worth&&b.worth>b.price?'<p class="bsave">You save '+m(b.worth-b.price)+' ('+Math.round((b.worth-b.price)/b.worth*100)+'% off)</p>':'')
   +'<p class="note">Includes '+b.count+' '+(b.count>1?(b.noun||'PDFs'):(b.nounOne||'PDF'))+': '+b.titles.map(esc).join(', ')+(b.count>b.titles.length?' and '+(b.count-b.titles.length)+' more':'')+'</p>'
   +(b.ends?'<p class="offer">⏳ Offer ends in <b class="sa-t" data-to="'+b.ends+'"></b></p>':'')
   +'<input type="email" id="bem" placeholder="Your email for the download links" autocomplete="email" value="'+esc(g('sa_email'))+'"><button class="cta" id="bpay" type="button">Get all '+b.count+' '+(b.noun||'PDFs')+' · '+m(b.price)+'</button><p class="note" id="bmsg" role="status"></p></div>';
- let pop=null;const chip=document.createElement('button');chip.className='bchip';chip.type='button';chip.textContent='🎁 '+b.catName+' bundle '+m(b.price);
+ }
+ let pop=null;const chip=document.createElement('button');chip.className='bchip';chip.type='button';chip.textContent=list.length>1?'🎁 '+list.length+' offers for you':'🎁 '+b.catName+' bundle '+m(b.price);
  const tick=()=>document.querySelectorAll('.sa-t[data-to]').forEach(e=>e.textContent=T(+e.dataset.to));
- const close=()=>{if(pop){pop.remove();pop=null}s('sa_bdx_'+b.id,String(Date.now()));if(!chip.isConnected)document.body.appendChild(chip)};
- const open=()=>{if(pop)return;chip.remove();pop=document.createElement('div');pop.className='bpop';pop.setAttribute('role','dialog');pop.innerHTML=html;document.body.appendChild(pop);
+ const close=()=>{if(pop){pop.remove();pop=null}s('sa_bdx',String(Date.now()));if(!chip.isConnected)document.body.appendChild(chip)};
+ const wire=()=>{
+  pop.querySelectorAll('.btab').forEach(t=>t.onclick=()=>{k=+t.dataset.k;pop.innerHTML=build();wire()});
   pop.onclick=e=>{if(e.target===pop)close()};pop.querySelector('.bx').onclick=close;tick();
   pop.querySelector('#bpay').onclick=async()=>{const email=pop.querySelector('#bem').value.trim(),msg=pop.querySelector('#bmsg'),btn=pop.querySelector('#bpay');
    if(!/^\S+@\S+\.\S+$/.test(email)){msg.textContent='Enter a valid email so we can send your download links.';return}
@@ -114,9 +122,10 @@ document.addEventListener('click',e=>{const im=e.target.closest&&e.target.closes
     if(!window.Razorpay)await new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='https://checkout.razorpay.com/v1/checkout.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});
     new Razorpay({key:o.key,amount:o.amount,currency:o.currency||'INR',order_id:o.order_id,name:'Sharpalign',description:o.title,prefill:{email},callback_url:o.callback,redirect:true,modal:{ondismiss:()=>{btn.disabled=false;msg.textContent=''}}}).open();
    }catch(err){msg.textContent=err.message;btn.disabled=false}}};
+ const open=()=>{if(pop)return;chip.remove();pop=document.createElement('div');pop.className='bpop';pop.setAttribute('role','dialog');pop.innerHTML=build();document.body.appendChild(pop);wire()};
  chip.onclick=open;
- setInterval(()=>{tick();if(b.ends&&Date.now()>=b.ends){if(pop)pop.remove();chip.remove()}},1000);
- if(Date.now()-(+g('sa_bdx_'+b.id)||0)<8*36e5)document.body.appendChild(chip);else setTimeout(open,3500);
+ setInterval(()=>{tick();if(!list.some(x=>!x.ends||x.ends>Date.now())){if(pop)pop.remove();chip.remove()}},1000);
+ {const hrs=(DS.popup_hours||0)*36e5;if(pv)open();else if(hrs&&Date.now()-(+g('sa_bdx')||0)<hrs)document.body.appendChild(chip);else setTimeout(open,(DS.popup_delay||0)*1000)}
 })();
 document.addEventListener('submit',async e=>{const w=e.target.closest('.wl');if(!w)return;e.preventDefault();const m=w.querySelector('.wm'),b=w.querySelector('button');b.disabled=true;m.textContent='Saving…';
  try{const x=await (await fetch('/api/waitlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:w.querySelector('input[type=email]').value,cat:w.dataset.cat,website:w.querySelector('.hp').value})})).json();

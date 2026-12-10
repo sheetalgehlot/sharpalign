@@ -1,5 +1,6 @@
 (async()=>{
 const C=window.SA_CAMP,S=window.SA;let d={members:0,top:[]};try{d=await (await fetch('/api/leaderboard')).json()}catch(e){}
+if(d.closed){document.querySelector('main').innerHTML='<div class="panel"><h1>The referral ranking is closed</h1><p>There is no leaderboard or ranking discount right now. You can still refer friends: they get a discount on their first purchase and you earn store credit.</p><p><a class="cta" href="/refer/">Refer friends and earn</a></p></div>';return}
 const m=d.members||0,pk=C.perks;
 document.getElementById('lbm').textContent=m+' members have joined so far.';
 document.getElementById('pz').innerHTML=C.prizes.map(p=>{const u=p.unlock_members||0,open=m>=u;

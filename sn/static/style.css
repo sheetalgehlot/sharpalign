@@ -226,3 +226,7 @@ body{font-size:17px}
 .t-journals::before{display:none}
 @media(prefers-color-scheme:dark){.t-cooking{--bg:#201a17;--gh:rgba(214,40,40,.13)}.t-journals{--bg:#1e2230;--dot:rgba(236,238,250,.16)}}
 .top{clip-path:inset(0 -100vmax);box-shadow:0 0 0 100vmax color-mix(in srgb,var(--bg) 88%,transparent)}
+
+html.no-rank [data-rank],html.no-rank a[href="/leaderboard/"],html.no-rank a[href="/page/rewards/"]{display:none!important}
+.bkick{font:700 12px var(--bd);letter-spacing:.08em;text-transform:uppercase;color:var(--ac);margin:0 0 2px}.bsave{display:inline-block;background:#e7f7ec;color:#14663a;font-weight:700;border-radius:99px;padding:4px 12px;margin:0 0 8px}
+.btabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 24px 10px 0}.btab{border:1px solid var(--ln,#ccd);background:transparent;color:inherit;border-radius:99px;padding:5px 11px;font-size:13px;cursor:pointer}.btab.on{background:var(--bt);color:var(--bi);border-color:transparent}

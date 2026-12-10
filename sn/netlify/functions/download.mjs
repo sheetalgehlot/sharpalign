@@ -1,9 +1,9 @@
-import {readToken,store,keyCode,getRef,catalog,servePdf,CFG} from './_lib.mjs';
+import {readToken,store,keyCode,getRef,catalog,servePdf,CFG,settings} from './_lib.mjs';
 export default async req=>{
  const u=new URL(req.url).searchParams,s=store();
  if(u.get('k')){ // My Library: any time, always the latest version
   const c=keyCode(u.get('k')),r=c?await getRef(c):null,sl=String(u.get('slug')||'');
-  const cat=await catalog(),ok=r&&/^[a-z0-9-]+$/.test(sl)&&((r.bought||[]).some(b=>b.slug===sl)||(r.top==='top10'&&cat[sl]&&cat[sl].pdf));
+  const cat=await catalog(),ok=r&&/^[a-z0-9-]+$/.test(sl)&&((r.bought||[]).some(b=>b.slug===sl)||(r.top==='top10'&&(await settings()).ranking&&cat[sl]&&cat[sl].pdf));
   if(!ok)return new Response('Not available for this account.',{status:403});
   return servePdf(sl,s,async()=>{});
  }

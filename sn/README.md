@@ -126,3 +126,11 @@ Same rules as before (friend 5% off, buyer earns 10% as store credit, usable aft
 - **Social links:** add `"social": {"instagram": "https://...", "youtube": "https://..."}` to config.json and they appear in the footer and in Google data.
 - **Publish reminder:** the admin remembers that a publish is pending even if you close the page. It also checks that BUILD_HOOK_URL is a real Netlify build hook link and explains what to do if it is not.
 - **Sales plan:** see FUNNEL.md for the traffic, sample, offer and review routine.
+
+
+## Offers, ranking, reviews and credit (admin)
+- **Offers & popup tab:** one place to see every discount visitors can see, and to control them. Turn the bundle popup on or off, choose which pages show it, how long it waits, and how long it stays away after a visitor closes it. Switch the top offer bar, the founding-customers discount and the top-ranking discount on or off. Changes reach visitors in about 10 seconds with no publish.
+- **Founding customers discount and the top-ranking (Top 10 / Top 100) perks are CLOSED by default.** While closed nobody sees or receives them: no leaderboard, ranks, prizes or discount. Open them in the Offers tab if you ever want them. The friend discount and referral store credit stay on.
+- **Bundle popup:** every active bundle you create (Bundles tab) appears, with the price, the amount saved and a countdown. If several are live, the visitor sees tabs (up to 3). The preview button opens your site with the popup so you can check it.
+- **Reviews tab:** you can add a review a real customer sent you (WhatsApp, email, Instagram, in person), and delete or hide any review. You must tick that it is a real customer review.
+- **Store credit tab:** plain-language explanation, totals, search, give or remove credit by email with a note, and each customer's recent activity.

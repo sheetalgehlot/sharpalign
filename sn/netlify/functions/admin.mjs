@@ -1,5 +1,5 @@
-import {createHash} from 'node:crypto';
-import {json,store,env,mail,P,catalog,bust,servePdf,bundleLive,CFG,CP,rwp,rkey,rcode,mkToken,mkAdmin,isAdmin,passOkAsync,hashPw,same,PW_MIN,balance} from './_lib.mjs';
+import {createHash,randomBytes} from 'node:crypto';
+import {json,store,env,mail,P,catalog,bust,servePdf,bundleLive,CFG,CP,rwp,rkey,rcode,mkToken,mkAdmin,isAdmin,passOkAsync,hashPw,same,PW_MIN,balance,settings} from './_lib.mjs';
 const SLUG=/^[a-z0-9-]{1,80}$/,CATS=['kids','cooking','journals','novels','trading','websites'];
 export default async (req,context)=>{
  const u=new URL(req.url),a=u.searchParams.get('a')||'',q=k=>u.searchParams.get(k)||'',s=store(),origin=u.origin;
@@ -29,8 +29,11 @@ export default async (req,context)=>{
  if(a==='resend'){const b=await req.json(),r=await g('order/'+b.oid,null);if(!r)return json({error:'Order not found'},404);
   await mail(r.email,'Your download link: '+(CAT[r.slug]?.title||r.slug),`Here is your download link again:\n${origin}/thank-you/?t=${mkToken(b.oid,r.slug,Date.now())}\n\nThe link works for ${CFG.link_days} days.\n\nSharpalign`);return json({ok:true});}
  if(a==='resetdl'){const b=await req.json(),r=await g('order/'+b.oid,null);if(!r)return json({error:'Order not found'},404);r.dl=0;r.dls={};await s.setJSON('order/'+b.oid,r);return json({ok:true});}
- if(a==='credit'){const o=(await all('ref/')).filter(x=>x[1]).map(([k,r])=>{const [b,p]=balance(r);return {code:k.slice(4),email:r.email,avail:b,pending:p,earned:r.ledger.reduce((n,x)=>n+(x.type==='earn'?x.amt:0),0),refs:(r.refs||[]).length,unlock:r.unlock||null};});return json({items:o});}
- if(a==='adjust'){const b=await req.json(),k='ref/'+String(b.code).toUpperCase(),r=await g(k,null),amt=parseInt(b.amt);if(!r||!amt)return json({error:'Check the code and amount'},400);r.ledger.push({t:Date.now(),type:'adj',amt});await s.setJSON(k,r);return json({ok:true});}
+ if(a==='credit'){const o=(await all('ref/')).filter(x=>x[1]).map(([k,r])=>{const [b,p]=balance(r);return {code:k.slice(4),email:r.email,avail:b,pending:p,earned:r.ledger.reduce((n,x)=>n+(x.type==='earn'?x.amt:0),0),refs:(r.refs||[]).length,unlock:r.unlock||null,founder:r.founder||0,top:r.top||'',ledger:r.ledger.slice(-6).reverse()};});o.sort((x,y)=>(y.avail+y.pending)-(x.avail+x.pending));return json({items:o,days:CFG.hold_days,max:CFG.credit_max_pct,fd:CFG.friend_discount_pct,cm:CFG.ref_commission_pct,need:CP.unlock_referrals||5});}
+ if(a==='adjust'){const b=await req.json().catch(()=>({})),em=String(b.email||'').trim().toLowerCase(),amt=Math.round(Number(b.amt));let k=b.code?'ref/'+String(b.code).trim().toUpperCase():em?'ref/'+rcode(em):'';
+  if(!k||!amt||Math.abs(amt)>100000)return json({error:'Type the customer email (or code) and an amount in rupees. Use a minus to take credit away.'},400);
+  let r=await g(k,null);if(!r){if(!/^\S+@\S+\.\S+$/.test(em)||amt<0)return json({error:'No account found for that email yet, so there is nothing to deduct. You can add credit to it: the account is created for you.'},404);r={email:em,ledger:[],refs:[],buyer:false};}
+  r.ledger.push({t:Date.now(),type:'adj',amt,note:String(b.note||'').trim().slice(0,80)});await s.setJSON(k,r);return json({ok:true,email:r.email});}
  if(a==='unlock'){const b=await req.json(),k='ref/'+String(b.code).toUpperCase(),r=await g(k,null);if(!r)return json({error:'Not found'},404);if(b.on)r.unlock={t:Date.now(),until:Date.now()+((rwp()||[0,{}])[1].reward_days||7)*864e5};else delete r.unlock;await s.setJSON(k,r);return json({ok:true});}
  if(a==='waitlist'){return json({items:(await all('wl/')).filter(x=>x[1]).map(x=>x[1])});}
  if(a==='notify'){const b=await req.json(),cat=String(b.cat||'');if(!b.subject||!b.body)return json({error:'Write a subject and a message.'},400);let sent=0,left=0;
@@ -38,14 +41,25 @@ export default async (req,context)=>{
    await mail(e.email,String(b.subject).slice(0,150),String(b.body).slice(0,3000)+'\n\n--\nSharpalign. You get this because you asked to be notified. Reply STOP to unsubscribe.');e.notified={...(e.notified||{}),[cat]:Date.now()};await s.setJSON(k,e);sent++;}
   return json({ok:true,sent,left});}
  if(a==='ranking'){const lst=await all('ref/'),rows=[];for(const [k,r] of lst){if(!r)continue;const n=(r.refs||[]).length;if(n||r.top||r.founder)rows.push({code:k.slice(4),email:r.email,n,t:n?Math.max(...r.refs.map(x=>x.t)):0,founder:r.founder||0,top:r.top||''});}
-  rows.sort((x,y)=>y.n-x.n||x.t-y.t);return json({items:rows.slice(0,150),members:lst.length,rankEnd:CP.rank_end||0,finalized:await g('meta/finalized',null),min:(CP.perks||{}).min_referrals||3});}
- if(a==='finalize'){const pk=CP.perks||{},min=pk.min_referrals||3,lst=await all('ref/');
+  rows.sort((x,y)=>y.n-x.n||x.t-y.t);return json({items:rows.slice(0,150),members:lst.length,rankEnd:CP.rank_end||0,finalized:await g('meta/finalized',null),min:(CP.perks||{}).min_referrals||3,on:!!(await settings()).ranking,foundersOn:!!(await settings()).founders});}
+ if(a==='finalize'){if(!(await settings()).ranking)return json({error:'The ranking is closed. Switch it on in the Offers tab first.'},400);const pk=CP.perks||{},min=pk.min_referrals||3,lst=await all('ref/');
   const rows=lst.filter(x=>x[1]&&(x[1].refs||[]).length>=min).map(([k,r])=>({k,r,n:r.refs.length,t:Math.max(...r.refs.map(x=>x.t))})).sort((x,y)=>y.n-x.n||x.t-y.t).slice(0,pk.top_vip||100);
   let i=0;for(const {k,r} of rows){i++;r.top=i<=(pk.top_free||10)?'top10':'top100';r.rank=i;await s.setJSON(k,r);
    await mail(r.email,'You made the Sharpalign Top '+(i<=(pk.top_free||10)?'10':'100')+'!','Congratulations! You finished at rank #'+i+' in our referral ranking.\n\nYour perks: '+pk.discount_pct+'% off any PDF, early access to new launches'+(r.top==='top10'?', and free access to new launches':'')+'. Open your private page to see them: '+origin+'/credit/#'+rkey(k.slice(4))+'\n\nWe will contact you about any prize.\n\nSharpalign');}
   await s.setJSON('meta/finalized',{t:Date.now(),count:rows.length});return json({ok:true,count:rows.length});}
+ if(a==='display'){const S=await settings(),now=Date.now(),pk=CP.perks||{};return json({settings:S,campaign:!!CP.enabled,phases:Object.entries(CP.phases||{}).map(([c,f])=>({cat:c,launch_price:f.launch_price||0,discount_pct:f.discount_pct||0,reward_price:f.reward_price||0,waitlist:!!f.waitlist_required,open:f.open||0,end:f.end||0,state:!CP.enabled?'off':!f.end||f.end<=f.open?'none':now<f.open?'soon':now<f.end?'live':'ended'})),friend:CFG.friend_discount_pct,commission:CFG.ref_commission_pct,founders_n:pk.founders||0,perk_pct:pk.discount_pct||0,top_free:pk.top_free||10,top_vip:pk.top_vip||100});}
+ if(a==='displaysave'&&req.method==='POST'){const b=await req.json().catch(()=>({})),n=(x,lo,hi,d)=>{const v=parseInt(x);return Number.isFinite(v)?Math.max(lo,Math.min(hi,v)):d;};
+  await s.setJSON('adm/display',{founders:b.founders===true,ranking:b.ranking===true,popup:b.popup!==false,popup_delay:n(b.popup_delay,0,60,4),popup_pages:['all','shop','home'].includes(b.popup_pages)?b.popup_pages:'all',popup_hours:n(b.popup_hours,0,168,8),popup_kicker:String(b.popup_kicker||'').trim().slice(0,40)||'Limited-time offer',banner:b.banner!==false});await mark();return json({ok:true});}
  if(a==='reviews'){return json({items:(await all('rv/')).filter(x=>x[1]).map(([k,r])=>({oid:k.slice(3),title:CAT[r.slug]?.title||r.slug,...r,status:r.status||'pending'}))});}
- if(a==='reviewset'){const b=await req.json(),k='rv/'+b.oid,r=await g(k,null);if(!r)return json({error:'Not found'},404);r.status=['approved','rejected'].includes(b.status)?b.status:'pending';await s.setJSON(k,r);await mark();return json({ok:true});}
+ if(a==='reviewset'){const b=await req.json(),k='rv/'+b.oid,r=await g(k,null);if(!r)return json({error:'Not found'},404);r.status=['approved','rejected'].includes(b.status)?b.status:'pending';await s.setJSON(k,r);await s.setJSON('adm/dirty',{v:true});await mark();return json({ok:true});}
+ if(a==='reviewadd'&&req.method==='POST'){const b=await req.json().catch(()=>({})),sl=String(b.slug||''),cl=(x,n)=>String(x||'').trim().slice(0,n),today=new Date().toISOString().slice(0,10);
+  if(!CAT[sl])return json({error:'Choose the product this review is for.'},400);
+  if(b.real!==true)return json({error:'Please tick the box to confirm this is a real review from a real customer.'},400);
+  const text=cl(b.text,600),name=cl(b.name,40);if(text.length<10||!name)return json({error:'Write the customer name and the review (at least 10 characters).'},400);
+  const dt=/^\d{4}-\d{2}-\d{2}$/.test(String(b.date||''))&&b.date<=today?b.date:today;
+  await s.setJSON('rv/a-'+randomBytes(6).toString('hex'),{slug:sl,name,rating:Math.max(1,Math.min(5,parseInt(b.rating)||5)),text,date:dt,status:'approved',verified:false,admin:true,source:cl(b.source,30)||'Direct message'});
+  await s.setJSON('adm/dirty',{v:true});await mark();return json({ok:true});}
+ if(a==='reviewdel'&&req.method==='POST'){const b=await req.json().catch(()=>({})),oid=String(b.oid||'');if(!/^[A-Za-z0-9_-]{1,80}$/.test(oid))return json({error:'Bad id'},400);await s.delete('rv/'+oid);await s.setJSON('adm/dirty',{v:true});await mark();return json({ok:true});}
  if(a==='products'){return json({items:Object.entries(CAT).map(([sl,p])=>({slug:sl,title:p.title,cat:p.cat,price:p.price,source:p.source,pdf:!!p.pdf,pdfmeta:p.pdfmeta||null,ext:(p.pdfmeta&&p.pdfmeta.ext)||'pdf',sample:!!p.sample,gallery:(p.gallery||[]).length,cover:!!p.cover,rec:p.rec||null}))});}
  if(a==='save'){const b=await req.json(),title=String(b.title||'').trim().slice(0,120),cat=String(b.cat),price=parseInt(b.price);
   const slug=String(b.slug||'')||title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,80);

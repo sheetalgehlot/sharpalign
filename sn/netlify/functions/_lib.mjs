@@ -15,7 +15,12 @@ const safe=(a,b)=>{const x=Buffer.from(String(a)),y=Buffer.from(String(b));retur
 export const product=s=>Object.hasOwn(P,s)?P[s]:null;
 // Live product list = products built into the site + everything saved in the admin page. No rebuild needed.
 let CATC=null,CATT=0;
-export const bust=()=>{CATC=null;};
+export const bust=()=>{CATC=null;_set=null;};
+// Switches the owner controls in the admin page (Offers tab). Founders and ranking perks are CLOSED unless switched on there.
+const SETD={founders:false,ranking:false,popup:true,popup_delay:4,popup_pages:'all',popup_hours:8,popup_kicker:'Limited-time offer',banner:true};
+let _set=null,_setT=0;
+export async function settings(){if(_set&&Date.now()-_setT<10000)return _set;const v=(await store().get('adm/display',{type:'json'}))||{};_set={...SETD,...v};_setT=Date.now();return _set;}
+export const progS=(r,SET)=>{const p=prog(r);if(!SET.founders)p.founder=0;if(!SET.ranking){p.top='';p.rankEnd=0;}return p;};
 export async function catalog(){
  if(CATC&&Date.now()-CATT<15000)return CATC;
  const s=store(),g=async(k,d)=>(await s.get(k,{type:'json'}))||d;
@@ -67,7 +72,7 @@ const r2=n=>Math.round(n*100)/100;
 export async function quote(p,email,ref,ck,opt={}){
  const now=Date.now(),f=phase(p.cat),cc=keyCode(ck),rk=cc?await getRef(cc):null,re=email?await getRef(rcode(email)):null;
  const cur=(opt.forceCur||pickCurrency(p,opt.country,opt.cur)),pc=cur==='INR'?p.price:p.prices[cur],ratio=pc/p.price,conv=v=>cur==='INR'?v:r2(v*ratio);
- const perk=hasPerk(rk)||hasPerk(re),unl=unlockOn(rk)||unlockOn(re);
+ const SET=await settings(),pk=x=>!!(x&&((SET.founders&&x.founder)||(SET.ranking&&x.top))),perk=pk(rk)||pk(re),unl=unlockOn(rk)||unlockOn(re);
  const q={price:pc,base:pc,tag:'',fd:0,credit:0,ref:'',cr:'',pay:pc,pay_inr:p.price,currency:cur,state:stateOf(p.cat,now),locked:false,wl:false,avail:!!p.pdf};
  const early=((CP.perks||{}).early_hours||0)*36e5;
  if(q.state==='soon'){if(perk&&f&&now>=f.open-early)q.state='launch';else{q.locked=true;return q;}}
@@ -92,7 +97,7 @@ async function ledger(oid,em,o,n,origin){
  if(!me||me.buyer===false){
   const rec=me||{email:em,ledger:[],refs:[]};rec.buyer=true;
   const m=(await s.get('meta/founders',{type:'json'}))||{n:0};
-  if(CP.enabled&&!rec.founder&&m.n<((CP.perks||{}).founders||0)){m.n++;await s.setJSON('meta/founders',m);rec.founder=m.n;}
+  if(CP.enabled&&(await settings()).founders&&!rec.founder&&m.n<((CP.perks||{}).founders||0)){m.n++;await s.setJSON('meta/founders',m);rec.founder=m.n;}
   me=rec;}
  me.bought=me.bought||[];(n.slugs||[n.slug]).forEach(sl=>{if(sl&&!me.bought.some(b=>b.slug===sl))me.bought.push({slug:sl,oid,t:now});});
  await s.setJSON('ref/'+code,me);
@@ -121,7 +126,7 @@ export async function fulfil(oid,origin){
  const w=await s.setJSON(k,{slug:slugs[0],slugs,bundle:n.bundle||'',email:em,t:Date.now(),dl:0,dls:{}},{onlyIfNew:true});
  if(w&&w.modified===false)return tok;
  await ledger(oid,em,o,n,origin);
- const code=rcode(em),rec=await getRef(code),fl=rec&&rec.founder?`\n\n🏅 You are Founding Customer #${rec.founder}: ${CP.perks.discount_pct}% off any PDF, early access to new launches and free updates to every PDF you buy (see My Library on your private page).`:'';
+ const code=rcode(em),rec=await getRef(code),fl=rec&&rec.founder&&(await settings()).founders?`\n\n🏅 You are Founding Customer #${rec.founder}: ${CP.perks.discount_pct}% off any PDF, early access to new launches and free updates to every PDF you buy (see My Library on your private page).`:'';
  await mail(em,(slugs.length>3?'Your '+slugs.length+' '+nn.pl+' from Sharpalign':(slugs.length>1?'Your '+nn.pl+': ':'Your '+nn.one+': ')+p.title),`Thank you for your purchase!\n\nDownload ${slugs.length>1?'these '+slugs.length+' '+nn.pl:'"'+p.title+'"'} here:\n${origin}/thank-you/?t=${tok}${slugs.length>1?'\n\nIncluded:\n'+slugs.map(x=>'- '+cat[x].title).join('\n'):''}\n\nThe link works for ${CFG.link_days} days. Need help? Just reply to this email.${fl}\n\nShare Sharpalign and earn store credit: friends get ${CFG.friend_discount_pct}% off their first PDF and you earn ${CFG.ref_commission_pct}% of what they pay.\nYour share link: ${origin}/?ref=${code}\nYour credit page (keep private): ${origin}/credit/#${rkey(code)}\n\nSharpalign`);
  await mail(CFG.owner_email,'New sale: '+p.title,`${em} bought ${p.title} for ${o.currency||'INR'} ${((o.amount_paid||0)/100).toFixed(2)}.\nOrder: ${oid}`);
  return tok;}
